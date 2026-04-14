@@ -1,0 +1,105 @@
+:host {
+    display: block;
+}
+
+.review-card {
+    background: var(--slds-g-color-surface-1);
+    border: 1px solid var(--slds-g-color-border-1);
+    border-radius: 12px;
+    padding: 28px;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.review-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.review-header__icon {
+    margin-bottom: 10px;
+}
+
+.review-header__title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--slds-g-color-neutral-1);
+    margin: 0;
+}
+
+.review-details {
+    border-top: 1px solid var(--slds-g-color-border-1);
+    padding-top: 16px;
+}
+
+.review-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.review-row__icon {
+    flex-shrink: 0;
+}
+
+.review-row__primary {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--slds-g-color-neutral-1);
+}
+
+.review-row__secondary {
+    font-size: 13px;
+    color: var(--slds-g-color-neutral-2);
+    margin-top: 1px;
+}
+
+.review-comments {
+    border-top: 1px solid var(--slds-g-color-border-1);
+    padding-top: 16px;
+    margin-top: 16px;
+}
+
+.review-comments__label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--slds-g-color-neutral-1);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.review-comments__input {
+    width: 100%;
+    border: 1px solid var(--slds-g-color-border-1);
+    border-radius: 6px;
+    padding: 10px 12px;
+    min-height: 70px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    box-sizing: border-box;
+    color: var(--slds-g-color-neutral-1);
+}
+
+.review-comments__input:focus {
+    outline: none;
+    border-color: #0176d3;
+    box-shadow: 0 0 0 1px #0176d3;
+}
+
+.review-comments__input::placeholder {
+    color: var(--slds-g-color-neutral-3);
+}
+
+.review-comments__help {
+    font-size: 11px;
+    color: var(--slds-g-color-neutral-3);
+    margin-top: 4px;
+}
+
+.review-error {
+    text-align: center;
+    padding: 24px 16px;
+    color: var(--slds-g-color-error-1);
+}

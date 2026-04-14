@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Scheduler Review Screen</masterLabel>
+    <description>Custom appointment review/confirmation screen for Scheduler flows. Builds serviceAppointmentFields JSON for saveAppointment action.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="workTypeGroupId" label="Work Type Group Id" type="String" />
+            <property name="serviceTerritoryId" label="Service Territory Id" type="String" />
+            <property name="serviceResourceId" label="Service Resource Id" type="String" />
+            <property name="selectedStartTime" label="Selected Start Time" type="String" />
+            <property name="selectedEndTime" label="Selected End Time" type="String" />
+            <property name="selectedTimezone" label="Selected Timezone" type="String" />
+            <property name="parentRecordId" label="Parent Record Id" type="String" />
+            <property name="appointmentType" label="Appointment Type" type="String" />
+            <property name="isAnonymousBooking" label="Is Anonymous Booking" type="Boolean" />
+            <property name="schedulingPolicyName" label="Scheduling Policy Name" type="String" />
+            <property name="serviceResources" label="Service Resources JSON" type="String" />
+            <property name="workTypeName" label="Work Type Name" type="String" />
+            <property name="resourceName" label="Resource Name" type="String" />
+            <property name="duration" label="Duration Label" type="String" />
+            <property name="serviceAppointmentFields" label="Service Appointment Fields JSON" type="String" role="outputOnly" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

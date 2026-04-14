@@ -1,0 +1,72 @@
+<template>
+    <!-- Error state: missing critical inputs -->
+    <template lwc:if={hasMissingInputs}>
+        <div class="review-error">
+            <p>Missing required booking information. Please go back and select a time.</p>
+        </div>
+    </template>
+
+    <!-- Confirmation card -->
+    <template lwc:else>
+        <div class="review-card">
+            <!-- Header -->
+            <div class="review-header">
+                <div class="review-header__icon">
+                    <lightning-icon icon-name="action:approval" size="small"></lightning-icon>
+                </div>
+                <h2 class="review-header__title">Confirm Your Appointment</h2>
+            </div>
+
+            <!-- Detail rows -->
+            <div class="review-details">
+                <!-- Date/Time -->
+                <div class="review-row">
+                    <div class="review-row__icon">
+                        <lightning-icon icon-name="action:new_event" size="x-small"></lightning-icon>
+                    </div>
+                    <div class="review-row__text">
+                        <div class="review-row__primary">{formattedDate}</div>
+                        <div class="review-row__secondary">{formattedTimeRange} &middot; {timezoneDisplay}</div>
+                    </div>
+                </div>
+
+                <!-- Service type -->
+                <div class="review-row">
+                    <div class="review-row__icon">
+                        <lightning-icon icon-name="action:new_case" size="x-small"></lightning-icon>
+                    </div>
+                    <div class="review-row__text">
+                        <div class="review-row__primary">{workTypeName}</div>
+                        <div class="review-row__secondary">{duration}</div>
+                    </div>
+                </div>
+
+                <!-- Resource (conditional) -->
+                <template lwc:if={showResource}>
+                    <div class="review-row">
+                        <div class="review-row__icon">
+                            <lightning-icon icon-name="action:new_contact" size="x-small"></lightning-icon>
+                        </div>
+                        <div class="review-row__text">
+                            <div class="review-row__primary">{resourceName}</div>
+                            <div class="review-row__secondary">{appointmentTypeDisplay}</div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Comments -->
+            <div class="review-comments">
+                <label class="review-comments__label" for="description">Comments (optional)</label>
+                <textarea
+                    id="description"
+                    class="review-comments__input"
+                    placeholder="Add any notes for your appointment..."
+                    value={_description}
+                    onchange={handleDescriptionChange}
+                ></textarea>
+                <div class="review-comments__help">Saved to appointment description</div>
+            </div>
+        </div>
+    </template>
+</template>
