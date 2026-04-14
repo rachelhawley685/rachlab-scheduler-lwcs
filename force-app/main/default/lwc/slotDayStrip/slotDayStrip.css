@@ -1,0 +1,85 @@
+.day-strip {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-1);
+    padding: var(--slds-g-spacing-2) 0;
+}
+
+.day-strip__days {
+    display: flex;
+    gap: var(--slds-g-spacing-1);
+    flex: 1;
+    justify-content: center;
+}
+
+.day-strip__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    background: transparent;
+    font-size: 1.25rem;
+    cursor: pointer;
+    color: var(--slds-g-color-neutral-1);
+    border-radius: var(--slds-g-radius-border-2);
+}
+
+.day-strip__nav:hover:not(:disabled) {
+    background: var(--slds-g-color-surface-2);
+}
+
+.day-strip__nav:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.day-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: var(--slds-g-spacing-2);
+    min-width: 3rem;
+    border: 1px solid transparent;
+    border-radius: var(--slds-g-radius-border-2);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.day-btn:hover {
+    background: var(--slds-g-color-surface-2);
+}
+
+.day-btn_selected {
+    border-color: var(--slds-g-color-brand-1);
+    background: var(--slds-g-color-brand-1);
+    color: var(--slds-g-color-on-brand-1);
+}
+
+.day-btn_empty {
+    opacity: 0.4;
+}
+
+.day__weekday {
+    font-size: var(--slds-g-font-scale-neg-1);
+    text-transform: uppercase;
+}
+
+.day__date {
+    font-size: var(--slds-g-font-scale-4);
+    font-weight: var(--slds-g-font-weight-7);
+}
+
+.day-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: transparent;
+}
+
+.day-dot_available {
+    background: var(--slds-g-color-success-1);
+}
