@@ -10,7 +10,7 @@ private class SchedulerSlotServiceTest {
         }
 
         Test.startTest();
-        Map<String, Object> result = SchedulerSlotService.getWorkTypeGroupInfo(groups[0].Id);
+        Map<String, Object> result = SchedulerSlotService.getWorkTypeGroupInfo(groups[0].Id, null);
         Test.stopTest();
 
         System.assertNotEquals(null, result.get('name'), 'WorkTypeGroup name should be populated');
@@ -21,7 +21,7 @@ private class SchedulerSlotServiceTest {
         Boolean threw = false;
         Test.startTest();
         try {
-            SchedulerSlotService.getWorkTypeGroupInfo('0VSxx0000000001AAA');
+            SchedulerSlotService.getWorkTypeGroupInfo('0VSxx0000000001AAA', null);
         } catch (Exception e) {
             threw = true;
         }
@@ -50,5 +50,31 @@ private class SchedulerSlotServiceTest {
         Test.stopTest();
 
         System.assert(true, 'Method executed without unhandled exception');
+    }
+
+    @IsTest
+    static void testGetExistingAppointments_blankContact() {
+        Test.startTest();
+        List<Map<String, Object>> results = SchedulerSlotService.getExistingAppointments(
+            '0VSxx0000000001AAA',
+            null,
+            14
+        );
+        Test.stopTest();
+
+        System.assertEquals(0, results.size(), 'Should return empty list for blank contactId');
+    }
+
+    @IsTest
+    static void testGetExistingAppointments_blankWorkTypeGroup() {
+        Test.startTest();
+        List<Map<String, Object>> results = SchedulerSlotService.getExistingAppointments(
+            null,
+            '003xx0000000001AAA',
+            14
+        );
+        Test.stopTest();
+
+        System.assertEquals(0, results.size(), 'Should return empty list for blank workTypeGroupId');
     }
 }
