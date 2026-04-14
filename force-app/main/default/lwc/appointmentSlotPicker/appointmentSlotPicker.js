@@ -10,9 +10,9 @@ export default class AppointmentSlotPicker extends LightningElement {
     @api serviceResources;
     @api serviceTerritoryId;
     @api currStartDate;
-    @api isInbound = true;
+    @api isInbound = false;
     @api validationErrors;
-    @api showTimeZonePicklist = true;
+    @api showTimeZonePicklist = false;
 
     // Custom config
     @api lookbackDays = 14;
