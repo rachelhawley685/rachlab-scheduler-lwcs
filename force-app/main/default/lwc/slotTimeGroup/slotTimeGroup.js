@@ -1,23 +1,43 @@
 import { LightningElement, api } from 'lwc';
 
 export default class SlotTimeGroup extends LightningElement {
-    @api label;
-    @api slots = [];
-    @api timezone;
+    @api label;           // 'Morning', 'Afternoon', 'Evening'
+    @api slots = [];      // [{ key, startTime, endTime }]
+    @api selectedKey;     // startTime of the currently selected slot
+    @api timezone;        // IANA timezone string
 
     get slotCount() {
         return this.slots ? this.slots.length : 0;
     }
 
-    handleSlotClick(event) {
-        this.dispatchEvent(new CustomEvent('slotclick', {
-            detail: event.detail, bubbles: true, composed: true
+    get chipSlots() {
+        return (this.slots || []).map(slot => ({
+            ...slot,
+            label: this._formatTime(slot.startTime),
+            isSelected: slot.key === this.selectedKey,
+            chipClass: slot.key === this.selectedKey
+                ? 'chip chip_selected'
+                : 'chip'
         }));
     }
 
-    handleSlotConfirm(event) {
-        this.dispatchEvent(new CustomEvent('slotconfirm', {
-            detail: event.detail, bubbles: true, composed: true
+    handleChipClick(event) {
+        const startTime = event.currentTarget.dataset.start;
+        const endTime = event.currentTarget.dataset.end;
+        this.dispatchEvent(new CustomEvent('slotselect', {
+            detail: { startTime, endTime },
+            bubbles: true,
+            composed: true
         }));
+    }
+
+    _formatTime(isoStr) {
+        if (!isoStr) return '';
+        const dt = new Date(isoStr);
+        return dt.toLocaleTimeString('en-US', {
+            hour: 'numeric',
+            minute: '2-digit',
+            timeZone: this.timezone || undefined
+        });
     }
 }
