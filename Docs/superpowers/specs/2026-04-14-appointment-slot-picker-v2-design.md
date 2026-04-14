@@ -24,7 +24,8 @@ The v1 slot picker works but has UX issues:
 | Calendar | Mini month view with availability dots | Users can see the full picture at a glance |
 | Time display | Pill-shaped chips grouped by Morning/Afternoon/Evening | Compact — 8 slots fit where 3 cards used to |
 | Slot selection | Tap chip to select (blue highlight), flow Next button advances | Simplest interaction, no redundant confirm step |
-| "Next Available" | Button in header, jumps to earliest slot | Escape hatch for users who don't want to browse |
+| "Next Available" | Button in header showing date/time inline, jumps to earliest slot | Escape hatch — user sees the answer before clicking |
+| Timezone | Resolved from Contact record (Address > Browser > fallback), mismatch warning | Prevents wrong-timezone bookings — a real customer pain point |
 | Duplicate detection | Warning banner if existing SA found for same WorkTypeGroup | Prevents silent double-booking |
 | Duration source | Cross-reference WorkTypeGroupMember × ServiceTerritoryWorkType | Shows correct duration for the territory's work type |
 | API | `getAppointmentCandidates` REST endpoint (not `getAppointmentSlots`) | Doesn't require pre-selected resources; handles pool-based booking |
@@ -33,11 +34,14 @@ The v1 slot picker works but has UX issues:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│  Environment Hardening                    [Next Available →] │
-│  30 min · America/New_York                                   │
+│  Environment Hardening        [Next Available: Apr 16, 9 AM →]│
+│  30 min · Times shown in: Eastern Time (ET)  [Change]        │
+├─────────────────────────────────────────────────────────────┤
+│  ⚠ Your browser is in Pacific Time but times are shown in    │
+│    Eastern Time (from your address on file).                 │
 ├─────────────────────────────────────────────────────────────┤
 │  ⚠ You already have an Environment Hardening appointment     │
-│    on Apr 10 at 2:00 PM.                          [Dismiss]  │
+│    on Apr 10 at 2:00 PM ET.                       [Dismiss]  │
 ├─────────────────────────────────────────────────────────────┤
 │                          │                                   │
 │   ‹  April 2026  ›      │  Tue, Apr 14                      │
@@ -102,7 +106,7 @@ force-app/main/default/
 | `slotCalendar` | **New** — mini month calendar with availability dots and prev/next navigation |
 | `slotTimeGroup` | **Restyle** — renders pill-shaped time chips instead of delegating to slotCard |
 | `appointmentSlotPicker` | **Rewrite HTML/CSS** — split panel layout, duplicate banner, "Next Available" button |
-| `SchedulerSlotService` | **Add method** — `getExistingAppointments` for duplicate detection |
+| `SchedulerSlotService` | **Add methods** — `getExistingAppointments` + `getContactTimezone` |
 
 ## Feature Details
 
@@ -146,12 +150,14 @@ force-app/main/default/
 ### 3. "Next Available" Button
 
 - Positioned in the header, right-aligned
+- **Shows the date/time inline:** "Next Available: Apr 16, 9:00 AM ET →"
+  - Computed on load from the earliest slot in `allSlots`
+  - Updates if slots change (e.g., after timezone switch)
 - On click:
-  1. Find the earliest slot across all days in `allSlots`
-  2. Navigate the calendar to that day's month
-  3. Set `selectedDateStr` to that day
-  4. Auto-select that slot (set `_selectedStartTime` / `_selectedEndTime`)
-- Button text: "Next Available →"
+  1. Navigate the calendar to the earliest slot's month
+  2. Set `selectedDateStr` to that day
+  3. Auto-select that slot (set `_selectedStartTime` / `_selectedEndTime`)
+- If no slots available at all, button is hidden
 - Styled as a primary button (blue, compact)
 
 ### 4. Duplicate Appointment Banner
@@ -173,7 +179,39 @@ force-app/main/default/
   - Dismiss button (×) to close the banner — does not block booking
 - If no contactId available (anonymous booking), skip the check entirely
 
-### 5. Auto-Selection on Load
+### 5. Timezone Resolution (Get User Timezone package integration)
+
+Integrates with the existing `SFSLabs/Get User Timezone` package which provides custom fields on Contact and Apex utilities for timezone lookup.
+
+**Contact fields consumed (from Get User Timezone package):**
+- `Address_Timezone__c` — IANA timezone derived from contact's address via Google Maps
+- `Browser_Timezone__c` — IANA timezone captured from the contact's browser
+- `Timezone_Source__c` — which source last set the timezone
+
+**Resolution priority chain:**
+1. `Contact.Address_Timezone__c` (most reliable — based on physical address)
+2. `Contact.Browser_Timezone__c` (captured from prior browser visit)
+3. Browser's current timezone via `Intl.DateTimeFormat().resolvedOptions().timeZone` (fallback for anonymous booking or contacts without timezone data)
+
+**Apex method:** `getContactTimezone(String contactId)`
+- Queries Contact for `Address_Timezone__c`, `Browser_Timezone__c`, `Timezone_Source__c`
+- Returns `{ timezoneIana, source }` where source is 'address', 'browser', or null
+- Called in `connectedCallback` if `contactId` is provided
+
+**Header display:** "Times shown in: Eastern Time (ET)" with a "Change" link
+- "Change" opens a simple dropdown of common US timezones (or full IANA list)
+- Selecting a different timezone re-renders all slot times — no re-fetch needed (times are stored as UTC, formatting is client-side)
+
+**Timezone mismatch warning:**
+- If the resolved timezone (from Contact) differs from the browser's timezone, show an informational banner:
+  - "Your browser is in Pacific Time but times are shown in Eastern Time (from your address on file)."
+  - Not dismissible — stays visible so the user is always aware
+  - Blue/informational styling (not amber/warning)
+- This directly addresses the customer pain point of people booking in the wrong timezone
+
+**All slot times rendered in the resolved timezone.** The `timezone` prop flows to `slotCalendar` and `slotTimeGroup`, which use `toLocaleTimeString({ timeZone })` for formatting.
+
+### 6. Auto-Selection on Load (unchanged from v1)
 
 On initial load (after slots are fetched):
 1. Find the first day with availability
@@ -182,7 +220,7 @@ On initial load (after slots are fetched):
 4. Auto-select the earliest slot on that day
 5. This means the flow's Next button works immediately — user can just click through if the default is fine
 
-### 6. Slot Deduplication (carried from v1 fix)
+### 7. Slot Deduplication (carried from v1 fix)
 
 `getAppointmentCandidates` returns one candidate per resource per time. Candidates with the same `startTime` are merged — resources aggregated into a single slot entry. The user sees unique time options, not duplicate entries.
 
@@ -196,9 +234,11 @@ Existing methods (keep):
   - getWorkTypeGroupInfo(workTypeGroupId, serviceTerritoryId) — cross-references territory
   - normalizeDateTime(dt)   — helper
 
-New method:
+New methods:
   - getExistingAppointments(workTypeGroupId, contactId, lookbackDays)
       → List<Map<String, Object>>  (startTime, workTypeName)
+  - getContactTimezone(contactId)
+      → Map<String, Object>  (timezoneIana, source)
 ```
 
 ## @api Contract (unchanged from v1)
@@ -221,4 +261,3 @@ New method:
 - Full consolidation pre-screen with merge/reschedule actions (v2)
 - Agentforce natural language slot negotiation (v2)
 - Analytics/demand signal emission (v2)
-- Timezone picker package integration (v2 — uses browser timezone for now)
