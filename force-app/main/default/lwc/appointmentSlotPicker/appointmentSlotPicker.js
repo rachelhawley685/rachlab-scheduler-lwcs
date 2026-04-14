@@ -34,6 +34,14 @@ export default class AppointmentSlotPicker extends LightningElement {
     @api get selectedTimezone() { return this._selectedTimezone; }
     @api get changePrimary() { return this._changePrimary; }
 
+    // DateTime outputs for flow (ServiceAppointment.SchedStartTime/SchedEndTime)
+    @api get schedStartTime() {
+        return this._selectedStartTime ? new Date(this._selectedStartTime) : null;
+    }
+    @api get schedEndTime() {
+        return this._selectedEndTime ? new Date(this._selectedEndTime) : null;
+    }
+
     // === Internal State ===
     @track allSlots = {};
     @track workTypeInfo;

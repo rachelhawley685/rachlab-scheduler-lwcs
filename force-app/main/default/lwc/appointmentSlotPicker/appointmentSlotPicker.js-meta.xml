@@ -18,6 +18,8 @@
             <property name="currStartDate" label="Current Start Date" type="String" />
             <property name="selectedStartTime" label="Selected Start Time" type="String" />
             <property name="selectedEndTime" label="Selected End Time" type="String" />
+            <property name="schedStartTime" label="Scheduled Start Time" type="DateTime" role="outputOnly" />
+            <property name="schedEndTime" label="Scheduled End Time" type="DateTime" role="outputOnly" />
             <property name="selectedTimezone" label="Selected Timezone" type="String" role="outputOnly" />
             <property name="changePrimary" label="Change Primary" type="Boolean" role="outputOnly" />
             <property name="showTimeZonePicklist" label="Show Timezone Picklist" type="Boolean" default="true" />

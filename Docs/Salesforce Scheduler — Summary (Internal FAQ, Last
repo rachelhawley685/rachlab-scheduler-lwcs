@@ -1,0 +1,34 @@
+Salesforce Scheduler — Summary (Internal FAQ, Last Updated June 2025)
+What it is
+Salesforce Scheduler is a fast-to-deploy, 100% native Salesforce appointment scheduling solution for in-store, in-branch, or virtual meetings. It connects customers with the right resource (person or asset) at the right location and time. It is NOT a lightweight version of Field Service — it's a separate product for different use cases.Core capabilities
+Outbound scheduling — employees book on behalf of customers from Account/Opportunity/Lead pages
+Inbound scheduling — customers self-schedule via Communities or Embedded Service on a website
+Guest/anonymous scheduling — unauthenticated users can book; a Lead is auto-created
+Multi-resource scheduling — book multiple people/assets in one appointment
+Group scheduling — multiple attendees in a single event (e.g. seminar)
+Agentforce integration — Scheduling Agent supports create/update/cancel/list of service appointments via conversational AI
+Scheduling Agent (Agentforce) — current capabilities
+Supports guest + authenticated users
+Anonymous and Named Service Resources
+Multi-turn conversational support
+Built-in email authentication
+Limitations: Does NOT yet support group, capacity-based, asset-inclusive, or multi-resource appointments (on roadmap)
+Licensing
+$25/user/month add-on for Enterprise/Unlimited editions of Sales Cloud, Service Cloud, Communities, Platform
+Included (no cost) with Health Cloud, Automotive Cloud, Education Cloud
+Only resources being scheduled need a Scheduler PSL — employees doing the scheduling do NOT
+Asset Scheduling: $25/asset/month; intended for scheduling assets only (not users)
+ACV allocated to Service Cloud; revenue recognized for both Sales and Service Clouds
+When to sell Scheduler vs. Field Service
+Scheduler: Customer travels to the resource (bank branch, doctor's office, retail store, virtual)
+Field Service: Resource travels to the customer; also needed for dispatch console, optimization, offline mobile, inventory management, or depot repair
+Both can coexist in the same org with restrictions
+When to sell Scheduler vs. Inbox Meeting Scheduler
+Scheduler: Inbound + outbound, skill/location matching, sophisticated logic
+Inbox Meeting Scheduler: 1:1 seller-prospect meetings only; requires Inbox license
+Key competitors: TimeTrade, SUMO Scheduler, BookingBug
+Salesforce Scheduler differentiators: native CRM, process automation, inbound + outbound, multi-resource/group scheduling, mobile access
+Calendar integrations
+Syncs to Outlook/Google via Lightning Sync or Einstein Activity Capture
+External calendar changes do NOT sync back to Scheduler
+No native video conferencing integration — customers configure virtual meeting links manually

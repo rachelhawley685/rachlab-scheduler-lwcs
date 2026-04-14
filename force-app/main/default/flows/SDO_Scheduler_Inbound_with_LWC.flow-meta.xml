@@ -1777,11 +1777,11 @@
             </outputParameters>
             <outputParameters>
                 <assignToReference>ServiceAppointment.SchedEndTime</assignToReference>
-                <name>selectedEndTime</name>
+                <name>schedEndTime</name>
             </outputParameters>
             <outputParameters>
                 <assignToReference>ServiceAppointment.SchedStartTime</assignToReference>
-                <name>selectedStartTime</name>
+                <name>schedStartTime</name>
             </outputParameters>
             <outputParameters>
                 <assignToReference>selectedTimezone</assignToReference>
