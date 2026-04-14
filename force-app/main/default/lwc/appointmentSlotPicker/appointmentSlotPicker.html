@@ -1,26 +1,32 @@
 <template>
-    <!-- Context Header -->
+    <!-- Header -->
     <div class="picker-header">
-        <template lwc:if={workTypeInfo}>
-            <h2 class="picker-header__title">{workTypeInfo.name}</h2>
-            <div class="picker-header__meta">
-                <span class="picker-header__duration">{durationLabel}</span>
-                <template lwc:if={resolvedTimezone}>
-                    <span class="picker-header__tz">{resolvedTimezone}</span>
-                </template>
-            </div>
+        <div class="picker-header__left">
+            <template lwc:if={workTypeInfo}>
+                <h2 class="picker-header__title">{workTypeInfo.name}</h2>
+                <div class="picker-header__meta">
+                    <span>{durationLabel}</span>
+                    <span class="picker-header__sep">&middot;</span>
+                    <span>Times shown in: {timezoneLabel}</span>
+                </div>
+            </template>
+        </div>
+        <template lwc:if={hasNextAvailable}>
+            <button class="picker-next-btn" onclick={handleNextAvailable}>
+                {nextAvailableLabel} &rarr;
+            </button>
         </template>
     </div>
 
-    <!-- Day Strip -->
-    <c-slot-day-strip
-        selected-date={selectedDateStr}
-        availability-map={availabilityMap}
-        start-date={windowStartStr}
-        end-date={windowEndStr}
-        timezone={resolvedTimezone}
-        ondayselect={handleDaySelect}
-    ></c-slot-day-strip>
+    <!-- Duplicate Appointment Banner -->
+    <template lwc:if={showDuplicateBanner}>
+        <div class="picker-banner">
+            <span class="picker-banner__icon">&#9888;</span>
+            <span class="picker-banner__text">{duplicateBannerText}</span>
+            <button class="picker-banner__dismiss" onclick={handleDismissBanner}
+                    aria-label="Dismiss">&times;</button>
+        </div>
+    </template>
 
     <!-- Loading -->
     <template lwc:if={isLoading}>
@@ -29,33 +35,45 @@
         </div>
     </template>
 
-    <!-- Slot Groups -->
-    <template lwc:if={hasSlots}>
-        <div class="picker-slots">
-            <template for:each={timeGroups} for:item="group">
-                <c-slot-time-group
-                    key={group.label}
-                    label={group.label}
-                    slots={group.slots}
-                    timezone={resolvedTimezone}
-                    onslotclick={handleSlotClick}
-                    onslotconfirm={handleSlotConfirm}
-                ></c-slot-time-group>
-            </template>
-        </div>
-    </template>
-
-    <!-- Empty State -->
-    <template lwc:if={showEmpty}>
-        <div class="picker-empty">
-            <p>No available times on this day. Try another date.</p>
-        </div>
-    </template>
-
     <!-- Error State -->
     <template lwc:if={errorMessage}>
         <div class="picker-error">
             <p>{errorMessage}</p>
+        </div>
+    </template>
+
+    <!-- Split Panel (visible once loading completes, no error) -->
+    <template lwc:if={showSplitPanel}>
+        <div class="picker-split">
+            <!-- Left: Calendar -->
+            <div class="picker-split__cal">
+                <c-slot-calendar
+                    selected-date={selectedDateStr}
+                    availability-map={availabilityMap}
+                    timezone={resolvedTimezone}
+                    ondayselect={handleDaySelect}
+                ></c-slot-calendar>
+            </div>
+
+            <!-- Right: Time Chips or Empty Message -->
+            <div class="picker-split__slots">
+                <div class="picker-split__day-label">{selectedDayLabel}</div>
+                <template lwc:if={hasSlots}>
+                    <template for:each={timeGroups} for:item="group">
+                        <c-slot-time-group
+                            key={group.key}
+                            label={group.label}
+                            slots={group.slots}
+                            selected-key={_selectedStartTime}
+                            timezone={resolvedTimezone}
+                            onslotselect={handleSlotSelect}
+                        ></c-slot-time-group>
+                    </template>
+                </template>
+                <template lwc:if={showEmpty}>
+                    <div class="picker-empty-msg">No available times on this day.</div>
+                </template>
+            </div>
         </div>
     </template>
 </template>

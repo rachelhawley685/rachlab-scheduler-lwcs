@@ -1,6 +1,7 @@
 import { LightningElement, api, track } from 'lwc';
 import getSlots from '@salesforce/apex/SchedulerSlotService.getSlots';
 import getWorkTypeGroupInfo from '@salesforce/apex/SchedulerSlotService.getWorkTypeGroupInfo';
+import getExistingAppointments from '@salesforce/apex/SchedulerSlotService.getExistingAppointments';
 
 export default class AppointmentSlotPicker extends LightningElement {
     // === Flow Inputs (match lwrTimeSlot contract) ===
@@ -13,6 +14,10 @@ export default class AppointmentSlotPicker extends LightningElement {
     @api isInbound = false;
     @api validationErrors;
     @api showTimeZonePicklist = false;
+
+    // v2 inputs
+    @api contactId;
+    @api timezone;
 
     // Custom config
     @api lookbackDays = 14;
@@ -34,7 +39,6 @@ export default class AppointmentSlotPicker extends LightningElement {
     @api get selectedTimezone() { return this._selectedTimezone; }
     @api get changePrimary() { return this._changePrimary; }
 
-    // DateTime outputs for flow (ServiceAppointment.SchedStartTime/SchedEndTime)
     @api get schedStartTime() {
         return this._selectedStartTime ? new Date(this._selectedStartTime) : null;
     }
@@ -45,23 +49,21 @@ export default class AppointmentSlotPicker extends LightningElement {
     // === Internal State ===
     @track allSlots = {};
     @track workTypeInfo;
+    @track existingAppointments = [];
     selectedDateStr;
-    expandedSlotKey;
     isLoading = false;
     errorMessage;
     resolvedTimezone;
+    bannerDismissed = false;
 
     // === Lifecycle ===
     connectedCallback() {
-        this._initTimezone();
+        this.resolvedTimezone = this.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
+        this._selectedTimezone = this.resolvedTimezone;
         this._initDates();
         this._loadWorkTypeInfo();
         this._fetchSlots();
-    }
-
-    // === Timezone ===
-    _initTimezone() {
-        this.resolvedTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        this._checkExistingAppointments();
     }
 
     // === Date Window ===
@@ -73,19 +75,14 @@ export default class AppointmentSlotPicker extends LightningElement {
         this.selectedDateStr = this._toDateStr(today);
     }
 
-    get windowStartStr() {
-        return this._windowStart ? this._toDateStr(this._windowStart) : '';
-    }
-
-    get windowEndStr() {
-        return this._windowEnd ? this._toDateStr(this._windowEnd) : '';
-    }
-
     // === API Calls ===
     async _loadWorkTypeInfo() {
         if (!this.workTypeGroupId) return;
         try {
-            this.workTypeInfo = await getWorkTypeGroupInfo({ workTypeGroupId: this.workTypeGroupId });
+            this.workTypeInfo = await getWorkTypeGroupInfo({
+                workTypeGroupId: this.workTypeGroupId,
+                serviceTerritoryId: this.serviceTerritoryId || null
+            });
         } catch (err) {
             console.error('Failed to load WorkTypeGroup info', err);
         }
@@ -114,38 +111,64 @@ export default class AppointmentSlotPicker extends LightningElement {
             const parsed = JSON.parse(result);
             this._processSlots(parsed);
         } catch (err) {
-            this.errorMessage = 'Unable to load available times. Please try again.';
-            console.error('GetAppointmentSlots error', err);
+            const detail = err?.body?.message || err?.message || JSON.stringify(err);
+            this.errorMessage = 'Unable to load available times: ' + detail;
         } finally {
             this.isLoading = false;
         }
     }
 
+    async _checkExistingAppointments() {
+        if (!this.contactId || !this.workTypeGroupId) return;
+        try {
+            this.existingAppointments = await getExistingAppointments({
+                workTypeGroupId: this.workTypeGroupId,
+                contactId: this.contactId,
+                lookbackDays: this.lookbackDays
+            });
+        } catch (err) {
+            console.error('Failed to check existing appointments', err);
+        }
+    }
+
     _processSlots(apiOutput) {
         const slotsByDay = {};
+        const candidates = (apiOutput && apiOutput.candidates) || [];
 
-        if (apiOutput && apiOutput.timeSlots) {
-            apiOutput.timeSlots.forEach(slot => {
-                const dateStr = slot.startTime.split('T')[0];
-                if (!slotsByDay[dateStr]) {
-                    slotsByDay[dateStr] = [];
-                }
-                slotsByDay[dateStr].push({
-                    startTime: slot.startTime,
-                    endTime: slot.endTime,
-                    territoryId: slot.territoryId,
-                    remainingAppointments: slot.remainingAppointments
+        candidates.forEach(candidate => {
+            const dateStr = candidate.startTime.split('T')[0];
+            if (!slotsByDay[dateStr]) {
+                slotsByDay[dateStr] = [];
+            }
+
+            const existing = slotsByDay[dateStr].find(s => s.startTime === candidate.startTime);
+            if (existing) {
+                const newResources = candidate.resources || [];
+                newResources.forEach(r => {
+                    if (!existing.resources.includes(r)) {
+                        existing.resources.push(r);
+                    }
                 });
-            });
-        }
+            } else {
+                slotsByDay[dateStr].push({
+                    startTime: candidate.startTime,
+                    endTime: candidate.endTime,
+                    territoryId: candidate.territoryId,
+                    resources: [...(candidate.resources || [])]
+                });
+            }
+        });
 
         this.allSlots = slotsByDay;
 
-        if (!slotsByDay[this.selectedDateStr] || slotsByDay[this.selectedDateStr].length === 0) {
-            const firstAvailable = Object.keys(slotsByDay).sort().find(d => slotsByDay[d].length > 0);
-            if (firstAvailable) {
-                this.selectedDateStr = firstAvailable;
-            }
+        // Auto-select first available day and earliest slot
+        const firstAvailable = Object.keys(slotsByDay).sort().find(d => slotsByDay[d].length > 0);
+        if (firstAvailable) {
+            this.selectedDateStr = firstAvailable;
+            const earliest = slotsByDay[firstAvailable][0];
+            this._selectedStartTime = earliest.startTime;
+            this._selectedEndTime = earliest.endTime;
+            this._selectedTimezone = this.resolvedTimezone;
         }
     }
 
@@ -162,6 +185,15 @@ export default class AppointmentSlotPicker extends LightningElement {
         return this.allSlots[this.selectedDateStr] || [];
     }
 
+    get selectedDayLabel() {
+        if (!this.selectedDateStr) return '';
+        const d = new Date(this.selectedDateStr + 'T12:00:00');
+        return d.toLocaleDateString('en-US', {
+            weekday: 'short', month: 'short', day: 'numeric',
+            timeZone: this.resolvedTimezone || undefined
+        });
+    }
+
     get timeGroups() {
         const slots = this.slotsForSelectedDay;
         const morning = [];
@@ -173,9 +205,7 @@ export default class AppointmentSlotPicker extends LightningElement {
             const entry = {
                 key: slot.startTime,
                 startTime: slot.startTime,
-                endTime: slot.endTime,
-                isExpanded: this.expandedSlotKey === slot.startTime,
-                isSelected: this._selectedStartTime === slot.startTime
+                endTime: slot.endTime
             };
 
             if (hour < this.morningCutoff) {
@@ -188,46 +218,125 @@ export default class AppointmentSlotPicker extends LightningElement {
         });
 
         const groups = [];
-        if (morning.length) groups.push({ label: 'Morning', slots: morning });
-        if (afternoon.length) groups.push({ label: 'Afternoon', slots: afternoon });
-        if (evening.length) groups.push({ label: 'Evening', slots: evening });
+        if (morning.length) groups.push({ label: 'Morning', key: 'morning', slots: morning });
+        if (afternoon.length) groups.push({ label: 'Afternoon', key: 'afternoon', slots: afternoon });
+        if (evening.length) groups.push({ label: 'Evening', key: 'evening', slots: evening });
         return groups;
     }
 
+    get showSplitPanel() {
+        return !this.isLoading && !this.errorMessage;
+    }
+
     get hasSlots() {
-        return !this.isLoading && this.slotsForSelectedDay.length > 0;
+        return this.slotsForSelectedDay.length > 0;
     }
 
     get showEmpty() {
-        return !this.isLoading && !this.errorMessage && this.slotsForSelectedDay.length === 0;
+        return this.slotsForSelectedDay.length === 0;
     }
 
     get durationLabel() {
         if (!this.workTypeInfo || !this.workTypeInfo.duration) return '';
-        const mins = this.workTypeInfo.duration;
-        if (mins < 60) return `${mins} min`;
-        const hrs = Math.floor(mins / 60);
-        const rem = mins % 60;
+        const val = this.workTypeInfo.duration;
+        const type = (this.workTypeInfo.durationType || 'Minutes').toLowerCase();
+
+        if (type === 'hours') {
+            const whole = Math.floor(val);
+            const fracMins = Math.round((val - whole) * 60);
+            if (whole === 0) return `${fracMins} min`;
+            return fracMins ? `${whole} hr ${fracMins} min` : `${whole} hr`;
+        }
+        if (val < 60) return `${val} min`;
+        const hrs = Math.floor(val / 60);
+        const rem = val % 60;
         return rem ? `${hrs} hr ${rem} min` : `${hrs} hr`;
+    }
+
+    get timezoneLabel() {
+        return this.resolvedTimezone || '';
+    }
+
+    // --- Next Available ---
+    get nextAvailableSlot() {
+        const allDays = Object.keys(this.allSlots).sort();
+        for (const day of allDays) {
+            if (this.allSlots[day].length > 0) {
+                return this.allSlots[day][0];
+            }
+        }
+        return null;
+    }
+
+    get nextAvailableLabel() {
+        const slot = this.nextAvailableSlot;
+        if (!slot) return '';
+        const dt = new Date(slot.startTime);
+        const dateStr = dt.toLocaleDateString('en-US', {
+            month: 'short', day: 'numeric',
+            timeZone: this.resolvedTimezone || undefined
+        });
+        const timeStr = dt.toLocaleTimeString('en-US', {
+            hour: 'numeric', minute: '2-digit',
+            timeZone: this.resolvedTimezone || undefined
+        });
+        return `Next Available: ${dateStr}, ${timeStr}`;
+    }
+
+    get hasNextAvailable() {
+        return this.nextAvailableSlot != null && !this.isLoading;
+    }
+
+    // --- Duplicate Banner ---
+    get showDuplicateBanner() {
+        return this.existingAppointments.length > 0 && !this.bannerDismissed;
+    }
+
+    get duplicateBannerText() {
+        if (this.existingAppointments.length === 0) return '';
+        const appt = this.existingAppointments[0];
+        const dt = new Date(appt.startTime);
+        const dateStr = dt.toLocaleDateString('en-US', {
+            month: 'short', day: 'numeric',
+            timeZone: this.resolvedTimezone || undefined
+        });
+        const timeStr = dt.toLocaleTimeString('en-US', {
+            hour: 'numeric', minute: '2-digit',
+            timeZone: this.resolvedTimezone || undefined
+        });
+        return `You already have a ${appt.workTypeName} appointment on ${dateStr} at ${timeStr}.`;
     }
 
     // === Event Handlers ===
     handleDaySelect(event) {
         this.selectedDateStr = event.detail.date;
-        this.expandedSlotKey = null;
     }
 
-    handleSlotClick(event) {
-        const { startTime } = event.detail;
-        this.expandedSlotKey = this.expandedSlotKey === startTime ? null : startTime;
-    }
-
-    handleSlotConfirm(event) {
+    handleSlotSelect(event) {
         const { startTime, endTime } = event.detail;
         this._selectedStartTime = startTime;
         this._selectedEndTime = endTime;
         this._selectedTimezone = this.resolvedTimezone;
-        this.expandedSlotKey = null;
+    }
+
+    handleNextAvailable() {
+        const slot = this.nextAvailableSlot;
+        if (!slot) return;
+        const dateStr = slot.startTime.split('T')[0];
+
+        const calendarEl = this.template.querySelector('c-slot-calendar');
+        if (calendarEl) {
+            calendarEl.goToDate(dateStr);
+        }
+
+        this.selectedDateStr = dateStr;
+        this._selectedStartTime = slot.startTime;
+        this._selectedEndTime = slot.endTime;
+        this._selectedTimezone = this.resolvedTimezone;
+    }
+
+    handleDismissBanner() {
+        this.bannerDismissed = true;
     }
 
     // === Flow Validation ===

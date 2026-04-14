@@ -25,6 +25,8 @@
             <property name="showTimeZonePicklist" label="Show Timezone Picklist" type="Boolean" default="true" />
             <property name="isInbound" label="Is Inbound" type="Boolean" />
             <property name="validationErrors" label="Validation Errors" type="String" />
+            <property name="contactId" label="Contact Id" type="String" />
+            <property name="timezone" label="Timezone (IANA)" type="String" />
             <!-- Custom config properties -->
             <property name="lookbackDays" label="Lookback Window (days)" type="Integer" default="14" />
             <property name="morningCutoff" label="Morning Cutoff Hour" type="Integer" default="12" />
