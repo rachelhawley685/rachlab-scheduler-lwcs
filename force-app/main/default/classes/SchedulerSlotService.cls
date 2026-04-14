@@ -10,35 +10,45 @@ public with sharing class SchedulerSlotService {
         Boolean isAnonymousBooking,
         String accountId
     ) {
-        // Build the input JSON — lxscheduler properties have private setters,
-        // so we must populate via JSON deserialization.
-        Map<String, Object> inputMap = new Map<String, Object>();
-        inputMap.put('workTypeGroupId', workTypeGroupId);
-        inputMap.put('territoryIds', new List<String>{ serviceTerritoryId });
-        inputMap.put('startTime', startDate);
-        inputMap.put('endTime', endDate);
+        // Use the REST API endpoint instead of the lxscheduler Apex API.
+        // The managed package Apex API has a datetime parsing bug with
+        // all standard ISO 8601 formats. The REST API handles them correctly.
+        Map<String, Object> body = new Map<String, Object>();
+        body.put('workTypeGroupId', workTypeGroupId);
+        body.put('territoryIds', new List<String>{ serviceTerritoryId });
+
+        // Normalize date strings to yyyy-MM-ddTHH:mm:ss.SSS+0000
+        body.put('startTime', normalizeDateTime(startDate));
+        body.put('endTime', normalizeDateTime(endDate));
 
         if (!isAnonymousBooking && String.isNotBlank(serviceResourceId)) {
-            inputMap.put('requiredResourceIds', new List<String>{ serviceResourceId });
+            body.put('requiredResourceIds', new List<String>{ serviceResourceId });
         }
         if (String.isNotBlank(accountId)) {
-            inputMap.put('accountId', accountId);
+            body.put('accountId', accountId);
         }
 
-        lxscheduler.GetAppointmentSlotsInput input =
-            (lxscheduler.GetAppointmentSlotsInput) JSON.deserialize(
-                JSON.serialize(inputMap),
-                lxscheduler.GetAppointmentSlotsInput.class
-            );
+        String baseUrl = URL.getOrgDomainUrl().toExternalForm();
+        HttpRequest req = new HttpRequest();
+        req.setEndpoint(baseUrl + '/services/data/v62.0/scheduling/getAppointmentSlots');
+        req.setMethod('POST');
+        req.setHeader('Content-Type', 'application/json');
+        req.setHeader('Authorization', 'Bearer ' + UserInfo.getSessionId());
+        req.setBody(JSON.serialize(body));
+        req.setTimeout(30000);
 
-        Object output = lxscheduler.SchedulerResources.getAppointmentSlots(input);
+        Http http = new Http();
+        HttpResponse res = http.send(req);
 
-        return JSON.serialize(output);
+        if (res.getStatusCode() >= 400) {
+            throw new CalloutException('Scheduler API error (' + res.getStatusCode() + '): ' + res.getBody());
+        }
+
+        return res.getBody();
     }
 
     @AuraEnabled(cacheable=true)
     public static Map<String, Object> getWorkTypeGroupInfo(String workTypeGroupId) {
-        // WorkType connects to WorkTypeGroup via WorkTypeGroupMember junction
         WorkTypeGroup wtg = [
             SELECT Id, Name, Description
             FROM WorkTypeGroup
@@ -50,7 +60,6 @@ public with sharing class SchedulerSlotService {
         result.put('name', wtg.Name);
         result.put('description', wtg.Description);
 
-        // Query the first WorkType through the junction object
         List<WorkTypeGroupMember> members = [
             SELECT WorkTypeId, WorkType.Name, WorkType.EstimatedDuration,
                    WorkType.DurationType, WorkType.DurationInMinutes,
@@ -67,5 +76,22 @@ public with sharing class SchedulerSlotService {
         }
 
         return result;
+    }
+
+    private static String normalizeDateTime(String dt) {
+        if (String.isBlank(dt)) return dt;
+        // Strip millis and zone, then add .000+0000
+        String cleaned = dt.replace('Z', '').replace('z', '');
+        if (cleaned.contains('+')) {
+            cleaned = cleaned.substringBefore('+');
+        }
+        if (cleaned.contains('.')) {
+            cleaned = cleaned.substringBefore('.');
+        }
+        // Ensure T separator
+        if (!cleaned.contains('T')) {
+            cleaned = cleaned.replace(' ', 'T');
+        }
+        return cleaned + '.000+0000';
     }
 }
