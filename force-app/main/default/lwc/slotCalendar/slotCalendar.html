@@ -1,0 +1,31 @@
+<template>
+    <div class="cal-container">
+        <div class="cal-header">
+            <button class="cal-nav" onclick={handlePrevMonth} aria-label="Previous month">&lsaquo;</button>
+            <span class="cal-month-label">{monthLabel}</span>
+            <button class="cal-nav" onclick={handleNextMonth} aria-label="Next month">&rsaquo;</button>
+        </div>
+        <div class="cal-grid">
+            <template for:each={weekdays} for:item="wd">
+                <span key={wd} class="cal-weekday">{wd}</span>
+            </template>
+            <template for:each={calendarDays} for:item="day">
+                <template lwc:if={day.isBlank}>
+                    <span key={day.key} class={day.className}></span>
+                </template>
+                <template lwc:elseif={day.isPast}>
+                    <span key={day.key} class={day.className}>
+                        <span class="cal-day-num">{day.dayNum}</span>
+                    </span>
+                </template>
+                <template lwc:else>
+                    <button key={day.key} class={day.className} data-date={day.dateStr}
+                            onclick={handleDayClick}>
+                        <span class="cal-day-num">{day.dayNum}</span>
+                        <span class={day.dotClass}></span>
+                    </button>
+                </template>
+            </template>
+        </div>
+    </div>
+</template>
