@@ -25,7 +25,7 @@ The v1 slot picker works but has UX issues:
 | Time display | Pill-shaped chips grouped by Morning/Afternoon/Evening | Compact — 8 slots fit where 3 cards used to |
 | Slot selection | Tap chip to select (blue highlight), flow Next button advances | Simplest interaction, no redundant confirm step |
 | "Next Available" | Button in header showing date/time inline, jumps to earliest slot | Escape hatch — user sees the answer before clicking |
-| Timezone | Resolved from Contact record (Address > Browser > fallback), mismatch warning | Prevents wrong-timezone bookings — a real customer pain point |
+| Timezone | `@api timezone` input from flow; falls back to browser timezone if blank | Ready for future integration with Get User Timezone package |
 | Duplicate detection | Warning banner if existing SA found for same WorkTypeGroup | Prevents silent double-booking |
 | Duration source | Cross-reference WorkTypeGroupMember × ServiceTerritoryWorkType | Shows correct duration for the territory's work type |
 | API | `getAppointmentCandidates` REST endpoint (not `getAppointmentSlots`) | Doesn't require pre-selected resources; handles pool-based booking |
@@ -35,13 +35,10 @@ The v1 slot picker works but has UX issues:
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │  Environment Hardening        [Next Available: Apr 16, 9 AM →]│
-│  30 min · Times shown in: Eastern Time (ET)  [Change]        │
-├─────────────────────────────────────────────────────────────┤
-│  ⚠ Your browser is in Pacific Time but times are shown in    │
-│    Eastern Time (from your address on file).                 │
+│  30 min · Times shown in: Eastern Time                       │
 ├─────────────────────────────────────────────────────────────┤
 │  ⚠ You already have an Environment Hardening appointment     │
-│    on Apr 10 at 2:00 PM ET.                       [Dismiss]  │
+│    on Apr 10 at 2:00 PM.                          [Dismiss]  │
 ├─────────────────────────────────────────────────────────────┤
 │                          │                                   │
 │   ‹  April 2026  ›      │  Tue, Apr 14                      │
@@ -106,7 +103,7 @@ force-app/main/default/
 | `slotCalendar` | **New** — mini month calendar with availability dots and prev/next navigation |
 | `slotTimeGroup` | **Restyle** — renders pill-shaped time chips instead of delegating to slotCard |
 | `appointmentSlotPicker` | **Rewrite HTML/CSS** — split panel layout, duplicate banner, "Next Available" button |
-| `SchedulerSlotService` | **Add methods** — `getExistingAppointments` + `getContactTimezone` |
+| `SchedulerSlotService` | **Add method** — `getExistingAppointments` for duplicate detection |
 
 ## Feature Details
 
@@ -179,37 +176,15 @@ force-app/main/default/
   - Dismiss button (×) to close the banner — does not block booking
 - If no contactId available (anonymous booking), skip the check entirely
 
-### 5. Timezone Resolution (Get User Timezone package integration)
+### 5. Timezone Input
 
-Integrates with the existing `SFSLabs/Get User Timezone` package which provides custom fields on Contact and Apex utilities for timezone lookup.
+**`@api timezone`** — accepts an IANA timezone string (e.g., "America/New_York") from a flow variable. If blank/undefined, falls back to the browser's timezone via `Intl.DateTimeFormat().resolvedOptions().timeZone`.
 
-**Contact fields consumed (from Get User Timezone package):**
-- `Address_Timezone__c` — IANA timezone derived from contact's address via Google Maps
-- `Browser_Timezone__c` — IANA timezone captured from the contact's browser
-- `Timezone_Source__c` — which source last set the timezone
+**Header display:** "Times shown in: [resolved timezone]"
 
-**Resolution priority chain:**
-1. `Contact.Address_Timezone__c` (most reliable — based on physical address)
-2. `Contact.Browser_Timezone__c` (captured from prior browser visit)
-3. Browser's current timezone via `Intl.DateTimeFormat().resolvedOptions().timeZone` (fallback for anonymous booking or contacts without timezone data)
+**All slot times rendered in the resolved timezone.** The `timezone` prop flows to `slotCalendar` and `slotTimeGroup`, which use `toLocaleTimeString({ timeZone })` for formatting. Times are stored as UTC — switching timezone is purely a display change.
 
-**Apex method:** `getContactTimezone(String contactId)`
-- Queries Contact for `Address_Timezone__c`, `Browser_Timezone__c`, `Timezone_Source__c`
-- Returns `{ timezoneIana, source }` where source is 'address', 'browser', or null
-- Called in `connectedCallback` if `contactId` is provided
-
-**Header display:** "Times shown in: Eastern Time (ET)" with a "Change" link
-- "Change" opens a simple dropdown of common US timezones (or full IANA list)
-- Selecting a different timezone re-renders all slot times — no re-fetch needed (times are stored as UTC, formatting is client-side)
-
-**Timezone mismatch warning:**
-- If the resolved timezone (from Contact) differs from the browser's timezone, show an informational banner:
-  - "Your browser is in Pacific Time but times are shown in Eastern Time (from your address on file)."
-  - Not dismissible — stays visible so the user is always aware
-  - Blue/informational styling (not amber/warning)
-- This directly addresses the customer pain point of people booking in the wrong timezone
-
-**All slot times rendered in the resolved timezone.** The `timezone` prop flows to `slotCalendar` and `slotTimeGroup`, which use `toLocaleTimeString({ timeZone })` for formatting.
+**Future integration:** The `SFSLabs/Get User Timezone` package can populate this input from `Contact.Address_Timezone__c` or `Contact.Browser_Timezone__c` via a flow variable upstream of this screen. No changes to this component needed — just wire the flow variable.
 
 ### 6. Auto-Selection on Load (unchanged from v1)
 
@@ -234,11 +209,9 @@ Existing methods (keep):
   - getWorkTypeGroupInfo(workTypeGroupId, serviceTerritoryId) — cross-references territory
   - normalizeDateTime(dt)   — helper
 
-New methods:
+New method:
   - getExistingAppointments(workTypeGroupId, contactId, lookbackDays)
       → List<Map<String, Object>>  (startTime, workTypeName)
-  - getContactTimezone(contactId)
-      → Map<String, Object>  (timezoneIana, source)
 ```
 
 ## @api Contract (unchanged from v1)
@@ -246,8 +219,9 @@ New methods:
 **Inputs from flow:**
 `isAnonymousBooking`, `workTypeGroupId`, `serviceResourceId`, `serviceResources`, `serviceTerritoryId`, `currStartDate`, `selectedStartTime` (String), `selectedEndTime` (String), `showTimeZonePicklist`, `isInbound`, `validationErrors`
 
-**New input (v2):**
-`contactId` (String) — for duplicate appointment detection. If blank (anonymous booking), duplicate check is skipped.
+**New inputs (v2):**
+- `contactId` (String) — for duplicate appointment detection. If blank (anonymous booking), duplicate check is skipped.
+- `timezone` (String) — IANA timezone string (e.g., "America/New_York"). If blank, falls back to browser timezone. Wire from a flow variable to control slot display timezone.
 
 **Custom config inputs:**
 `lookbackDays` (default 14), `morningCutoff` (default 12), `afternoonCutoff` (default 17)
@@ -258,6 +232,8 @@ New methods:
 ## Out of Scope
 
 - Review/confirmation screen (separate component: `SchedulerReviewScreen`)
+- Timezone resolution from Contact fields — future: wire Get User Timezone package output into the `timezone` @api input via flow variable
+- Timezone mismatch warning (browser vs Contact timezone)
 - Full consolidation pre-screen with merge/reschedule actions (v2)
 - Agentforce natural language slot negotiation (v2)
 - Analytics/demand signal emission (v2)
