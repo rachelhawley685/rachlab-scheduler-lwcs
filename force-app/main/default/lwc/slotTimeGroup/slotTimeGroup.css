@@ -1,0 +1,31 @@
+.time-group {
+    margin-bottom: var(--slds-g-spacing-4);
+}
+
+.time-group__header {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-2);
+    padding: var(--slds-g-spacing-2) 0;
+    border-bottom: 1px solid var(--slds-g-color-border-1);
+    margin-bottom: var(--slds-g-spacing-3);
+}
+
+.time-group__label {
+    font-size: var(--slds-g-font-scale-2);
+    font-weight: var(--slds-g-font-weight-7);
+    color: var(--slds-g-color-neutral-1);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.time-group__count {
+    font-size: var(--slds-g-font-scale-1);
+    color: var(--slds-g-color-neutral-2);
+}
+
+.time-group__slots {
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-2);
+}

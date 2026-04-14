@@ -1,0 +1,22 @@
+<template>
+    <div class="time-group">
+        <h3 class="time-group__header">
+            <span class="time-group__label">{label}</span>
+            <span class="time-group__count">{slotCount}</span>
+        </h3>
+        <div class="time-group__slots">
+            <template for:each={slots} for:item="slot">
+                <c-slot-card
+                    key={slot.key}
+                    start-time={slot.startTime}
+                    end-time={slot.endTime}
+                    timezone={timezone}
+                    is-expanded={slot.isExpanded}
+                    is-selected={slot.isSelected}
+                    onslotclick={handleSlotClick}
+                    onslotconfirm={handleSlotConfirm}
+                ></c-slot-card>
+            </template>
+        </div>
+    </div>
+</template>
