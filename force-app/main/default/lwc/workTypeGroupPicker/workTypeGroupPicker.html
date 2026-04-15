@@ -1,0 +1,91 @@
+<template>
+    <!-- Loading -->
+    <template lwc:if={isLoading}>
+        <div class="loading-container">
+            <lightning-spinner alternative-text="Loading services" size="medium"></lightning-spinner>
+        </div>
+    </template>
+
+    <!-- Error -->
+    <template lwc:if={errorMessage}>
+        <div class="error-container">
+            <lightning-icon icon-name="utility:error" variant="error" size="small"></lightning-icon>
+            <span class="error-text">{errorMessage}</span>
+        </div>
+    </template>
+
+    <!-- Content -->
+    <template lwc:if={showContent}>
+        <div class="picker-container">
+            <!-- Card Grid -->
+            <div class="card-grid">
+                <template for:each={cardList} for:item="group">
+                    <div
+                        key={group.id}
+                        class={group.cardClass}
+                        data-id={group.id}
+                        onclick={handleCardSelect}
+                        role="button"
+                        tabindex="0"
+                    >
+                        <div class="card-header">
+                            <lightning-icon
+                                icon-name={group.iconName}
+                                size="medium"
+                            ></lightning-icon>
+                            <div class="card-titles">
+                                <span class="card-name">{group.name}</span>
+                                <template lwc:if={group.description}>
+                                    <span class="card-description">{group.description}</span>
+                                </template>
+                            </div>
+                            <template lwc:if={group.isSelected}>
+                                <lightning-icon
+                                    icon-name="utility:check"
+                                    variant="success"
+                                    size="x-small"
+                                    class="check-icon"
+                                ></lightning-icon>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Expanded Section (below the grid) -->
+            <template lwc:if={showExpanded}>
+                <div class="expanded-section">
+                    <!-- Areas of Interest checkboxes -->
+                    <template lwc:if={expandedHasAdditionalInfo}>
+                        <fieldset class="checkbox-group">
+                            <legend class="section-label">{labels.areasOfInterest}</legend>
+                            <template for:each={expandedCheckboxes} for:item="cb">
+                                <label key={cb.value} class="checkbox-label">
+                                    <input
+                                        type="checkbox"
+                                        data-value={cb.value}
+                                        checked={cb.checked}
+                                        onchange={handleCheckboxChange}
+                                    />
+                                    <span class="checkbox-text">{cb.label}</span>
+                                </label>
+                            </template>
+                        </fieldset>
+                    </template>
+
+                    <!-- Additional Notes textarea -->
+                    <div class="notes-group">
+                        <label class="section-label" for="comments-textarea">{labels.additionalNotes}</label>
+                        <textarea
+                            id="comments-textarea"
+                            class="notes-textarea"
+                            placeholder={labels.placeholder}
+                            value={comments}
+                            onchange={handleCommentsChange}
+                        ></textarea>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </template>
+</template>

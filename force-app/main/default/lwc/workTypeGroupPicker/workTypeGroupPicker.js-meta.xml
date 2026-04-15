@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Work Type Group Picker</masterLabel>
+    <description>Custom work type group selection for Scheduler flows. Replaces lwrWorkType. Translation-aware with card-based UI.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <!-- Inputs matching lwrWorkType contract -->
+            <property name="workTypeGroupId" label="Work Type Group Id" type="String" />
+            <property name="additionalInformation" label="Additional Information" type="String" />
+            <property name="comments" label="Comments" type="String" />
+            <property name="validationErrors" label="Validation Errors" type="String" />
+            <property name="filterByWorkTypeGroups" label="Filter By Work Type Groups" type="String" />
+            <property name="filterByResources" label="Filter By Resources" type="String" />
+            <property name="serviceResourceId" label="Service Resource Id" type="String" />
+            <property name="schedulingPolicyName" label="Scheduling Policy Name" type="String" />
+            <property name="appointmentMode" label="Appointment Mode" type="String" />
+            <!-- Output-only -->
+            <property name="formFactor" label="Form Factor" type="String" role="outputOnly" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
