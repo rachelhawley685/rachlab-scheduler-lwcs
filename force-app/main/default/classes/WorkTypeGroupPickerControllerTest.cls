@@ -17,6 +17,11 @@ private class WorkTypeGroupPickerControllerTest {
         System.assertNotEquals(null, first.name, 'Name should be populated');
         System.assertNotEquals(null, first.iconName, 'Icon name should have a value (custom or default)');
         System.assertNotEquals(null, first.additionalInformationValues, 'AdditionalInformation list should not be null');
+        // Verify picklist options have label and value
+        if (!first.additionalInformationValues.isEmpty()) {
+            System.assertNotEquals(null, first.additionalInformationValues[0].label, 'Picklist option label should be populated');
+            System.assertNotEquals(null, first.additionalInformationValues[0].value, 'Picklist option value should be populated');
+        }
     }
 
     @IsTest

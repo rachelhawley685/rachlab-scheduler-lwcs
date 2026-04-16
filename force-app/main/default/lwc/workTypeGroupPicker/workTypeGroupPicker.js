@@ -101,12 +101,7 @@ export default class WorkTypeGroupPicker extends LightningElement {
             ...g,
             isSelected: g.id === this._workTypeGroupId,
             cardClass: g.id === this._workTypeGroupId ? 'card card-selected' : 'card',
-            hasAdditionalInfo: g.additionalInformationValues && g.additionalInformationValues.length > 0,
-            checkboxes: (g.additionalInformationValues || []).map(val => ({
-                label: val,
-                value: val,
-                checked: this._selectedChecks.has(val)
-            }))
+            hasAdditionalInfo: g.additionalInformationValues && g.additionalInformationValues.length > 0
         }));
     }
 
@@ -126,10 +121,11 @@ export default class WorkTypeGroupPicker extends LightningElement {
     get expandedCheckboxes() {
         const sg = this.selectedGroup;
         if (!sg || !sg.additionalInformationValues) return [];
-        return sg.additionalInformationValues.map(val => ({
-            label: val,
-            value: val,
-            checked: this._selectedChecks.has(val)
+        // Each item is { label, value } from Apex PicklistOption
+        return sg.additionalInformationValues.map(opt => ({
+            label: opt.label,
+            value: opt.value,
+            checked: this._selectedChecks.has(opt.value)
         }));
     }
 
@@ -149,6 +145,11 @@ export default class WorkTypeGroupPicker extends LightningElement {
         this._workTypeGroupId = groupId;
         this._selectedChecks.clear();
         this._additionalInformation = null;
+    }
+
+    handleExpandedClick(event) {
+        // Stop clicks on checkboxes/textarea from bubbling to card select
+        event.stopPropagation();
     }
 
     handleCheckboxChange(event) {
