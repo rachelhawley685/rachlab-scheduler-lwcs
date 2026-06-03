@@ -1,0 +1,131 @@
+<h2>Work Type Group Tile Layout</h2>
+<p class="subtitle">How should the topic selection tiles look? Click to select your preferred layout.</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Card Grid — Icon + Name + Description</h3>
+      <p>Clean card tiles in a 2-column grid. Each card shows the custom icon field (or a default icon), the WorkTypeGroup Name as the title, and Description below. Selecting a card expands the AdditionalInformation checkboxes inline below the grid.</p>
+      <div style="margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div style="border:1px solid #d8dde6; border-radius:8px; padding:16px; background:#fff; cursor:pointer;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+            <div style="width:36px;height:36px;border-radius:8px;background:#0176d3;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;">🛡️</div>
+            <strong style="font-size:14px;">AI Security Services</strong>
+          </div>
+          <p style="font-size:12px;color:#706e6b;margin:0;">Get support on your billing questions</p>
+        </div>
+        <div style="border:1px solid #d8dde6; border-radius:8px; padding:16px; background:#fff; cursor:pointer;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+            <div style="width:36px;height:36px;border-radius:8px;background:#0176d3;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;">☁️</div>
+            <strong style="font-size:14px;">Cloud & Identity</strong>
+          </div>
+          <p style="font-size:12px;color:#706e6b;margin:0;">Customer support for cloud services</p>
+        </div>
+        <div style="border:2px solid #0176d3; border-radius:8px; padding:16px; background:#eef4ff; cursor:pointer;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+            <div style="width:36px;height:36px;border-radius:8px;background:#0176d3;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;">🔴</div>
+            <strong style="font-size:14px;">Red Team Services</strong>
+          </div>
+          <p style="font-size:12px;color:#706e6b;margin:0;">Red Team Services</p>
+          <div style="margin-top:12px;padding-top:12px;border-top:1px solid #d8dde6;">
+            <p style="font-size:11px;font-weight:600;color:#3e3e3c;margin:0 0 6px;">Additional Information</p>
+            <label style="display:block;font-size:12px;color:#3e3e3c;margin:2px 0;"><input type="checkbox" checked style="margin-right:6px;">Technical Support</label>
+            <label style="display:block;font-size:12px;color:#3e3e3c;margin:2px 0;"><input type="checkbox" style="margin-right:6px;">Remote Assistance</label>
+            <label style="display:block;font-size:12px;color:#3e3e3c;margin:2px 0;"><input type="checkbox" style="margin-right:6px;">Product Inquiry</label>
+          </div>
+        </div>
+        <div style="border:1px solid #d8dde6; border-radius:8px; padding:16px; background:#fff; cursor:pointer;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+            <div style="width:36px;height:36px;border-radius:8px;background:#0176d3;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;">📋</div>
+            <strong style="font-size:14px;">Strategic Advisory</strong>
+          </div>
+          <p style="font-size:12px;color:#706e6b;margin:0;">Support for Strategic Advisory</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Card Grid — Expand to Detail Panel Below</h3>
+      <p>Same card grid, but selecting a card shows the AdditionalInformation checkboxes and Comments in a dedicated panel below the grid (not inline). Keeps the grid clean and gives more room for the detail section.</p>
+      <div style="margin-top:16px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
+          <div style="border:1px solid #d8dde6; border-radius:8px; padding:16px; background:#fff;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <div style="width:36px;height:36px;border-radius:8px;background:#0176d3;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;">🛡️</div>
+              <strong style="font-size:14px;">AI Security Services</strong>
+            </div>
+            <p style="font-size:12px;color:#706e6b;margin:0;">Get support on your billing questions</p>
+          </div>
+          <div style="border:2px solid #0176d3; border-radius:8px; padding:16px; background:#eef4ff;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <div style="width:36px;height:36px;border-radius:8px;background:#0176d3;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;">☁️</div>
+              <strong style="font-size:14px;">Cloud & Identity</strong>
+              <span style="margin-left:auto;color:#0176d3;">✓</span>
+            </div>
+            <p style="font-size:12px;color:#706e6b;margin:0;">Customer support for cloud services</p>
+          </div>
+        </div>
+        <div style="border:1px solid #d8dde6; border-radius:8px; padding:20px; background:#fafaf9;">
+          <h4 style="margin:0 0 4px; font-size:14px; color:#3e3e3c;">Cloud & Identity Services</h4>
+          <p style="font-size:12px; color:#706e6b; margin:0 0 12px;">Customer support for cloud services</p>
+          <p style="font-size:11px;font-weight:600;color:#3e3e3c;margin:0 0 8px;">Additional Information</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px 16px;">
+            <label style="font-size:12px;color:#3e3e3c;"><input type="checkbox" style="margin-right:6px;">Technical Support</label>
+            <label style="font-size:12px;color:#3e3e3c;"><input type="checkbox" style="margin-right:6px;">Remote Assistance</label>
+            <label style="font-size:12px;color:#3e3e3c;"><input type="checkbox" style="margin-right:6px;">Product Inquiry</label>
+            <label style="font-size:12px;color:#3e3e3c;"><input type="checkbox" style="margin-right:6px;">Advanced Technical Support</label>
+          </div>
+          <div style="margin-top:16px;">
+            <label style="font-size:11px;font-weight:600;color:#3e3e3c;">Comments</label>
+            <div style="margin-top:4px;border:1px solid #d8dde6;border-radius:4px;background:#fff;padding:8px;min-height:60px;font-size:12px;color:#706e6b;">Enter any additional comments...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>List Style — Stacked Rows</h3>
+      <p>Full-width rows instead of a grid. Each row shows icon, name, description. Clicking expands the row accordion-style to show checkboxes and comments. Simpler, more mobile-friendly, but less visual impact.</p>
+      <div style="margin-top:16px; display:flex; flex-direction:column; gap:8px;">
+        <div style="border:1px solid #d8dde6; border-radius:8px; padding:14px 16px; background:#fff; display:flex; align-items:center; gap:12px;">
+          <div style="width:36px;height:36px;border-radius:8px;background:#0176d3;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex-shrink:0;">🛡️</div>
+          <div>
+            <strong style="font-size:14px;">AI Security Services</strong>
+            <p style="font-size:12px;color:#706e6b;margin:2px 0 0;">Get support on your billing questions</p>
+          </div>
+          <span style="margin-left:auto;color:#d8dde6;font-size:18px;">›</span>
+        </div>
+        <div style="border:2px solid #0176d3; border-radius:8px; background:#eef4ff; overflow:hidden;">
+          <div style="padding:14px 16px; display:flex; align-items:center; gap:12px;">
+            <div style="width:36px;height:36px;border-radius:8px;background:#0176d3;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex-shrink:0;">☁️</div>
+            <div>
+              <strong style="font-size:14px;">Cloud & Identity Services</strong>
+              <p style="font-size:12px;color:#706e6b;margin:2px 0 0;">Customer support for cloud services</p>
+            </div>
+            <span style="margin-left:auto;color:#0176d3;font-size:18px;">▼</span>
+          </div>
+          <div style="padding:0 16px 14px 64px; border-top:1px solid #d8dde6;">
+            <p style="font-size:11px;font-weight:600;color:#3e3e3c;margin:12px 0 6px;">Additional Information</p>
+            <label style="display:block;font-size:12px;color:#3e3e3c;margin:3px 0;"><input type="checkbox" style="margin-right:6px;">Technical Support</label>
+            <label style="display:block;font-size:12px;color:#3e3e3c;margin:3px 0;"><input type="checkbox" style="margin-right:6px;">Remote Assistance</label>
+          </div>
+        </div>
+        <div style="border:1px solid #d8dde6; border-radius:8px; padding:14px 16px; background:#fff; display:flex; align-items:center; gap:12px;">
+          <div style="width:36px;height:36px;border-radius:8px;background:#0176d3;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex-shrink:0;">🔴</div>
+          <div>
+            <strong style="font-size:14px;">Red Team Services</strong>
+            <p style="font-size:12px;color:#706e6b;margin:2px 0 0;">Red Team Services</p>
+          </div>
+          <span style="margin-left:auto;color:#d8dde6;font-size:18px;">›</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

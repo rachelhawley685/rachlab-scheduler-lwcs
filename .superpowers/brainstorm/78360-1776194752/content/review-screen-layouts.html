@@ -1,0 +1,147 @@
+<h2>Appointment Review Screen — Layout Options</h2>
+<p class="subtitle">This screen sits between the slot picker and the Save Appointment action. It confirms the booking and collects optional comments.</p>
+
+<div class="cards" style="display:flex; flex-direction:column; gap:24px;">
+
+  <!-- Option A: Confirmation Card -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)" style="cursor:pointer;">
+    <div class="card-body" style="padding:0;">
+      <h3 style="padding:16px 16px 8px;">A. Confirmation Card (Calendly-inspired)</h3>
+      <p style="padding:0 16px 12px; color:#666; font-size:14px;">Clean centered card with booking details + comments field. Focused, minimal, no distractions.</p>
+      <div style="background:#f8f9fa; border-radius:0 0 8px 8px; padding:24px; font-family:system-ui; display:flex; justify-content:center;">
+
+        <div style="background:white; border:1px solid #e5e5e5; border-radius:12px; padding:28px; max-width:420px; width:100%;">
+          <!-- Confirmation header -->
+          <div style="text-align:center; margin-bottom:20px;">
+            <div style="width:48px; height:48px; border-radius:50%; background:#eef4fb; display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px;">
+              <span style="font-size:24px; color:#0176d3;">&#10003;</span>
+            </div>
+            <h3 style="margin:0; font-size:18px; font-weight:700;">Confirm Your Appointment</h3>
+          </div>
+
+          <!-- Details list -->
+          <div style="border-top:1px solid #eee; padding-top:16px;">
+            <div style="display:flex; gap:12px; margin-bottom:14px; align-items:flex-start;">
+              <span style="color:#888; font-size:16px; width:20px; text-align:center;">&#128197;</span>
+              <div>
+                <div style="font-weight:600; font-size:14px;">Tuesday, April 14, 2026</div>
+                <div style="color:#666; font-size:13px;">3:30 PM – 4:00 PM (Eastern Time)</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:12px; margin-bottom:14px; align-items:flex-start;">
+              <span style="color:#888; font-size:16px; width:20px; text-align:center;">&#128188;</span>
+              <div>
+                <div style="font-weight:600; font-size:14px;">AI Security Services</div>
+                <div style="color:#666; font-size:13px;">30 min &middot; Virtual</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:12px; margin-bottom:14px; align-items:flex-start;">
+              <span style="color:#888; font-size:16px; width:20px; text-align:center;">&#128100;</span>
+              <div>
+                <div style="font-weight:600; font-size:14px;">Keith Dorsey</div>
+                <div style="color:#666; font-size:13px;">Security Consultant</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comments -->
+          <div style="margin-top:16px; border-top:1px solid #eee; padding-top:16px;">
+            <label style="font-size:13px; font-weight:600; color:#444; display:block; margin-bottom:4px;">Comments (optional)</label>
+            <div style="border:1px solid #d8dde6; border-radius:6px; padding:8px 10px; min-height:60px; font-size:13px; color:#999;">Add any notes for your appointment...</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Option B: Split Summary -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)" style="cursor:pointer;">
+    <div class="card-body" style="padding:0;">
+      <h3 style="padding:16px 16px 8px;">B. Split Summary (ZocDoc-inspired)</h3>
+      <p style="padding:0 16px 12px; color:#666; font-size:14px;">Date/time highlight on the left, details + comments on the right. More visual weight on the when.</p>
+      <div style="background:#f8f9fa; border-radius:0 0 8px 8px; padding:24px; font-family:system-ui;">
+
+        <div style="display:flex; gap:20px; background:white; border:1px solid #e5e5e5; border-radius:12px; overflow:hidden;">
+          <!-- Left: Date highlight -->
+          <div style="background:#0176d3; color:white; padding:24px 20px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:140px;">
+            <div style="font-size:13px; text-transform:uppercase; letter-spacing:1px; opacity:0.8;">Tuesday</div>
+            <div style="font-size:42px; font-weight:700; line-height:1;">14</div>
+            <div style="font-size:15px; margin-top:2px;">April 2026</div>
+            <div style="margin-top:12px; padding:4px 12px; background:rgba(255,255,255,0.2); border-radius:12px; font-size:13px;">3:30 PM ET</div>
+          </div>
+
+          <!-- Right: Details -->
+          <div style="padding:20px; flex:1;">
+            <h3 style="margin:0 0 4px; font-size:17px; font-weight:700;">AI Security Services</h3>
+            <div style="color:#666; font-size:13px; margin-bottom:16px;">30 min &middot; Virtual &middot; Keith Dorsey</div>
+
+            <div style="display:flex; gap:12px; margin-bottom:12px;">
+              <div style="flex:1;">
+                <label style="font-size:12px; font-weight:600; color:#888; text-transform:uppercase; letter-spacing:0.5px;">Time</label>
+                <div style="font-size:14px; font-weight:500;">3:30 – 4:00 PM</div>
+              </div>
+              <div style="flex:1;">
+                <label style="font-size:12px; font-weight:600; color:#888; text-transform:uppercase; letter-spacing:0.5px;">Timezone</label>
+                <div style="font-size:14px; font-weight:500;">Eastern Time</div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;">
+              <label style="font-size:13px; font-weight:600; color:#444; display:block; margin-bottom:4px;">Comments (optional)</label>
+              <div style="border:1px solid #d8dde6; border-radius:6px; padding:8px 10px; min-height:50px; font-size:13px; color:#999;">Add any notes for your appointment...</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Option C: Compact Inline -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)" style="cursor:pointer;">
+    <div class="card-body" style="padding:0;">
+      <h3 style="padding:16px 16px 8px;">C. Compact Inline</h3>
+      <p style="padding:0 16px 12px; color:#666; font-size:14px;">Simple stacked layout, no card wrapper. Matches the slot picker's header style. Lightest weight.</p>
+      <div style="background:#f8f9fa; border-radius:0 0 8px 8px; padding:24px; font-family:system-ui;">
+
+        <div style="max-width:480px;">
+          <!-- Header -->
+          <h3 style="margin:0 0 2px; font-size:18px; font-weight:700;">AI Security Services</h3>
+          <div style="color:#666; font-size:13px; margin-bottom:16px;">30 min &middot; Virtual &middot; Eastern Time</div>
+
+          <div style="border-top:1px solid #eee; padding-top:16px;">
+            <!-- Date/Time row -->
+            <div style="display:flex; gap:16px; margin-bottom:16px;">
+              <div style="width:48px; height:48px; border-radius:8px; background:#eef4fb; display:flex; flex-direction:column; align-items:center; justify-content:center; flex-shrink:0;">
+                <div style="font-size:10px; font-weight:700; color:#0176d3; text-transform:uppercase;">APR</div>
+                <div style="font-size:20px; font-weight:700; color:#0176d3; line-height:1;">14</div>
+              </div>
+              <div>
+                <div style="font-size:15px; font-weight:600;">Tuesday, April 14, 2026</div>
+                <div style="font-size:14px; color:#666;">3:30 – 4:00 PM Eastern Time</div>
+              </div>
+            </div>
+
+            <!-- Resource -->
+            <div style="display:flex; gap:16px; margin-bottom:16px;">
+              <div style="width:48px; height:48px; border-radius:50%; background:#f0f0f0; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:18px; color:#666;">KD</div>
+              <div>
+                <div style="font-size:15px; font-weight:600;">Keith Dorsey</div>
+                <div style="font-size:14px; color:#666;">Security Consultant</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comments -->
+          <div style="margin-top:8px; border-top:1px solid #eee; padding-top:16px;">
+            <label style="font-size:13px; font-weight:600; color:#444; display:block; margin-bottom:4px;">Comments (optional)</label>
+            <div style="border:1px solid #d8dde6; border-radius:6px; padding:8px 10px; min-height:60px; font-size:13px; color:#999;">Add any notes for your appointment...</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

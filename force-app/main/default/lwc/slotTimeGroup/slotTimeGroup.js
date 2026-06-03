@@ -24,8 +24,9 @@ export default class SlotTimeGroup extends LightningElement {
     handleChipClick(event) {
         const startTime = event.currentTarget.dataset.start;
         const endTime = event.currentTarget.dataset.end;
+        const resourceId = event.currentTarget.dataset.resource || null;
         this.dispatchEvent(new CustomEvent('slotselect', {
-            detail: { startTime, endTime },
+            detail: { startTime, endTime, resourceId },
             bubbles: true,
             composed: true
         }));

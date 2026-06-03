@@ -1,6 +1,6 @@
 # Scheduler Review Screen — Design Spec
 
-> **Project:** SFSLabs/Scheduler_LWCs
+> **Project:** RachLab/Scheduler_LWCs
 > **Org:** scheduler-demo (bh@fy26.sched.demo)
 > **Flow position:** Between the slot picker screen and the `saveAppointment` action
 > **Reference:** [UnofficialSF — Build Your Own Appointment Review Screen](https://unofficialsf.com/build-your-own-appointment-review-screen/)

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Icon_Name__c</fullName>
+    <label>Icon Name</label>
+    <description>SLDS icon name for display in the Work Type Group Picker (e.g., custom:custom63, standard:service_appointment). Leave blank for default icon.</description>
+    <type>Text</type>
+    <length>100</length>
+    <required>false</required>
+    <externalId>false</externalId>
+    <trackHistory>false</trackHistory>
+    <unique>false</unique>
+</CustomField>

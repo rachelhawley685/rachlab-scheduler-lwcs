@@ -1817,7 +1817,7 @@
         </connector>
         <fields>
             <name>SelectWorkTypeGroupLWC</name>
-            <extensionName>runtime_appointmentbooking:lwrWorkType</extensionName>
+            <extensionName>c:workTypeGroupPicker</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
                 <name>additionalInformation</name>

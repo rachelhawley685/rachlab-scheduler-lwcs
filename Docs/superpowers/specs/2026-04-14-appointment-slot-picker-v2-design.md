@@ -1,6 +1,6 @@
 # Appointment Slot Picker v2 — Design Spec
 
-> **Project:** SFSLabs/Scheduler_LWCs
+> **Project:** RachLab/Scheduler_LWCs
 > **Org:** scheduler-demo (bh@fy26.sched.demo)
 > **Replaces:** OOTB `runtime_appointmentbooking:lwrTimeSlot` in Appointment Assistant Screen Flow
 > **Predecessor:** v1 spec at `Docs/superpowers/plans/2026-04-13-appointment-slot-picker.md`
@@ -184,7 +184,7 @@ force-app/main/default/
 
 **All slot times rendered in the resolved timezone.** The `timezone` prop flows to `slotCalendar` and `slotTimeGroup`, which use `toLocaleTimeString({ timeZone })` for formatting. Times are stored as UTC — switching timezone is purely a display change.
 
-**Future integration:** The `SFSLabs/Get User Timezone` package can populate this input from `Contact.Address_Timezone__c` or `Contact.Browser_Timezone__c` via a flow variable upstream of this screen. No changes to this component needed — just wire the flow variable.
+**Future integration:** The `RachLab/Get User Timezone` package can populate this input from `Contact.Address_Timezone__c` or `Contact.Browser_Timezone__c` via a flow variable upstream of this screen. No changes to this component needed — just wire the flow variable.
 
 ### 6. Auto-Selection on Load (unchanged from v1)
 

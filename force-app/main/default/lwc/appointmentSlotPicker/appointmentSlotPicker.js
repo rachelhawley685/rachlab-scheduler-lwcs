@@ -169,6 +169,9 @@ export default class AppointmentSlotPicker extends LightningElement {
             this._selectedStartTime = earliest.startTime;
             this._selectedEndTime = earliest.endTime;
             this._selectedTimezone = this.resolvedTimezone;
+            if (earliest.resources && earliest.resources.length > 0) {
+                this.serviceResourceId = earliest.resources[0];
+            }
         }
     }
 
@@ -205,7 +208,8 @@ export default class AppointmentSlotPicker extends LightningElement {
             const entry = {
                 key: slot.startTime,
                 startTime: slot.startTime,
-                endTime: slot.endTime
+                endTime: slot.endTime,
+                resourceId: slot.resources && slot.resources.length > 0 ? slot.resources[0] : null
             };
 
             if (hour < this.morningCutoff) {
@@ -313,10 +317,13 @@ export default class AppointmentSlotPicker extends LightningElement {
     }
 
     handleSlotSelect(event) {
-        const { startTime, endTime } = event.detail;
+        const { startTime, endTime, resourceId } = event.detail;
         this._selectedStartTime = startTime;
         this._selectedEndTime = endTime;
         this._selectedTimezone = this.resolvedTimezone;
+        if (resourceId) {
+            this.serviceResourceId = resourceId;
+        }
     }
 
     handleNextAvailable() {
@@ -333,6 +340,9 @@ export default class AppointmentSlotPicker extends LightningElement {
         this._selectedStartTime = slot.startTime;
         this._selectedEndTime = slot.endTime;
         this._selectedTimezone = this.resolvedTimezone;
+        if (slot.resources && slot.resources.length > 0) {
+            this.serviceResourceId = slot.resources[0];
+        }
     }
 
     handleDismissBanner() {

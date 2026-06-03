@@ -1,0 +1,208 @@
+<h2>Appointment Slot Picker Redesign</h2>
+<p class="subtitle">Pick a layout direction. All three include: mini calendar, "Next Available" button, compact time slots, no scrolling.</p>
+
+<div class="cards" style="display:flex; flex-direction:column; gap:24px;">
+
+  <!-- Approach A -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)" style="cursor:pointer;">
+    <div class="card-body" style="padding:0;">
+      <h3 style="padding:16px 16px 8px;">A. Stacked Compact</h3>
+      <p style="padding:0 16px 12px; color:#666; font-size:14px;">Mini month calendar on top, time chips below. Best fit for flow screen width.</p>
+      <div style="background:#f8f9fa; border-radius:0 0 8px 8px; padding:20px; font-family:system-ui;">
+
+        <!-- Header -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div>
+            <div style="font-size:18px; font-weight:700;">Environment Hardening</div>
+            <div style="font-size:13px; color:#666;">30 min &middot; America/New_York</div>
+          </div>
+          <button style="background:#0176d3; color:white; border:none; border-radius:6px; padding:6px 14px; font-size:13px; font-weight:600; cursor:pointer;">Next Available &rarr;</button>
+        </div>
+
+        <!-- Mini Calendar -->
+        <div style="background:white; border-radius:8px; padding:12px; margin-bottom:12px; border:1px solid #e5e5e5;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:11px; color:#888; cursor:pointer;">&lsaquo;</span>
+            <span style="font-size:14px; font-weight:600;">April 2026</span>
+            <span style="font-size:11px; color:#888; cursor:pointer;">&rsaquo;</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:2px; text-align:center; font-size:11px;">
+            <span style="color:#999; font-size:10px;">SU</span><span style="color:#999; font-size:10px;">MO</span><span style="color:#999; font-size:10px;">TU</span><span style="color:#999; font-size:10px;">WE</span><span style="color:#999; font-size:10px;">TH</span><span style="color:#999; font-size:10px;">FR</span><span style="color:#999; font-size:10px;">SA</span>
+            <span style="color:#ccc;">29</span><span style="color:#ccc;">30</span><span style="color:#ccc;">31</span><span>1</span><span>2</span><span>3</span><span>4</span>
+            <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
+            <span>12</span><span>13</span>
+            <span style="background:#0176d3; color:white; border-radius:50%; width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; font-weight:600;">14</span>
+            <span style="position:relative;">15<span style="position:absolute; bottom:-2px; left:50%; transform:translateX(-50%); width:4px; height:4px; background:#2e844a; border-radius:50%;"></span></span>
+            <span style="position:relative;">16<span style="position:absolute; bottom:-2px; left:50%; transform:translateX(-50%); width:4px; height:4px; background:#2e844a; border-radius:50%;"></span></span>
+            <span style="position:relative;">17<span style="position:absolute; bottom:-2px; left:50%; transform:translateX(-50%); width:4px; height:4px; background:#2e844a; border-radius:50%;"></span></span>
+            <span style="position:relative;">18<span style="position:absolute; bottom:-2px; left:50%; transform:translateX(-50%); width:4px; height:4px; background:#2e844a; border-radius:50%;"></span></span>
+            <span style="position:relative;">19<span style="position:absolute; bottom:-2px; left:50%; transform:translateX(-50%); width:4px; height:4px; background:#2e844a; border-radius:50%;"></span></span>
+            <span style="position:relative;">20<span style="position:absolute; bottom:-2px; left:50%; transform:translateX(-50%); width:4px; height:4px; background:#2e844a; border-radius:50%;"></span></span>
+            <span style="position:relative;">21<span style="position:absolute; bottom:-2px; left:50%; transform:translateX(-50%); width:4px; height:4px; background:#2e844a; border-radius:50%;"></span></span>
+            <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+          </div>
+        </div>
+
+        <!-- Time Chips -->
+        <div style="margin-bottom:8px;">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#444; letter-spacing:0.5px; margin-bottom:6px;">Morning &middot; 3</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span style="padding:6px 16px; border:1px solid #d8dde6; border-radius:20px; font-size:14px; cursor:pointer; background:white;">9:00 AM</span>
+            <span style="padding:6px 16px; border:1px solid #d8dde6; border-radius:20px; font-size:14px; cursor:pointer; background:white;">9:30 AM</span>
+            <span style="padding:6px 16px; border:1px solid #d8dde6; border-radius:20px; font-size:14px; cursor:pointer; background:white;">10:00 AM</span>
+          </div>
+        </div>
+        <div style="margin-bottom:8px;">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#444; letter-spacing:0.5px; margin-bottom:6px;">Afternoon &middot; 4</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span style="padding:6px 16px; border:2px solid #0176d3; border-radius:20px; font-size:14px; cursor:pointer; background:#eef4fb; font-weight:600; color:#0176d3;">1:00 PM</span>
+            <span style="padding:6px 16px; border:1px solid #d8dde6; border-radius:20px; font-size:14px; cursor:pointer; background:white;">1:30 PM</span>
+            <span style="padding:6px 16px; border:1px solid #d8dde6; border-radius:20px; font-size:14px; cursor:pointer; background:white;">2:00 PM</span>
+            <span style="padding:6px 16px; border:1px solid #d8dde6; border-radius:20px; font-size:14px; cursor:pointer; background:white;">3:30 PM</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#444; letter-spacing:0.5px; margin-bottom:6px;">Evening &middot; 1</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span style="padding:6px 16px; border:1px solid #d8dde6; border-radius:20px; font-size:14px; cursor:pointer; background:white;">5:00 PM</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Approach B -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)" style="cursor:pointer;">
+    <div class="card-body" style="padding:0;">
+      <h3 style="padding:16px 16px 8px;">B. Split Panel</h3>
+      <p style="padding:0 16px 12px; color:#666; font-size:14px;">Calendar on the left, time slots on the right. Desktop-friendly, uses horizontal space.</p>
+      <div style="background:#f8f9fa; border-radius:0 0 8px 8px; padding:20px; font-family:system-ui;">
+
+        <!-- Header -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div>
+            <div style="font-size:18px; font-weight:700;">Environment Hardening</div>
+            <div style="font-size:13px; color:#666;">30 min &middot; America/New_York</div>
+          </div>
+          <button style="background:#0176d3; color:white; border:none; border-radius:6px; padding:6px 14px; font-size:13px; font-weight:600; cursor:pointer;">Next Available &rarr;</button>
+        </div>
+
+        <!-- Split -->
+        <div style="display:flex; gap:16px;">
+          <!-- Calendar side -->
+          <div style="background:white; border-radius:8px; padding:12px; border:1px solid #e5e5e5; flex:0 0 210px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:11px; color:#888; cursor:pointer;">&lsaquo;</span>
+              <span style="font-size:13px; font-weight:600;">April 2026</span>
+              <span style="font-size:11px; color:#888; cursor:pointer;">&rsaquo;</span>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:2px; text-align:center; font-size:11px;">
+              <span style="color:#999; font-size:9px;">SU</span><span style="color:#999; font-size:9px;">MO</span><span style="color:#999; font-size:9px;">TU</span><span style="color:#999; font-size:9px;">WE</span><span style="color:#999; font-size:9px;">TH</span><span style="color:#999; font-size:9px;">FR</span><span style="color:#999; font-size:9px;">SA</span>
+              <span style="color:#ccc;">29</span><span style="color:#ccc;">30</span><span style="color:#ccc;">31</span><span>1</span><span>2</span><span>3</span><span>4</span>
+              <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
+              <span>12</span><span>13</span>
+              <span style="background:#0176d3; color:white; border-radius:50%; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; font-weight:600;">14</span>
+              <span style="position:relative;">15<span style="position:absolute; bottom:-2px; left:50%; transform:translateX(-50%); width:4px; height:4px; background:#2e844a; border-radius:50%;"></span></span>
+              <span style="position:relative;">16<span style="position:absolute; bottom:-2px; left:50%; transform:translateX(-50%); width:4px; height:4px; background:#2e844a; border-radius:50%;"></span></span>
+              <span style="position:relative;">17<span style="position:absolute; bottom:-2px; left:50%; transform:translateX(-50%); width:4px; height:4px; background:#2e844a; border-radius:50%;"></span></span>
+              <span style="position:relative;">18<span style="position:absolute; bottom:-2px; left:50%; transform:translateX(-50%); width:4px; height:4px; background:#2e844a; border-radius:50%;"></span></span>
+              <span>19</span><span>20</span>
+              <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+              <span>28</span><span style="color:#ccc;">29</span><span style="color:#ccc;">30</span><span style="color:#ccc;">1</span><span style="color:#ccc;">2</span><span style="color:#ccc;">3</span><span style="color:#ccc;">4</span>
+            </div>
+          </div>
+
+          <!-- Slots side -->
+          <div style="flex:1; display:flex; flex-direction:column; gap:10px;">
+            <div style="font-size:13px; font-weight:600; color:#444;">Tue, Apr 14</div>
+            <div>
+              <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:#888; margin-bottom:4px;">Morning</div>
+              <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                <span style="padding:5px 12px; border:1px solid #d8dde6; border-radius:16px; font-size:13px; cursor:pointer; background:white;">9:00</span>
+                <span style="padding:5px 12px; border:1px solid #d8dde6; border-radius:16px; font-size:13px; cursor:pointer; background:white;">9:30</span>
+                <span style="padding:5px 12px; border:1px solid #d8dde6; border-radius:16px; font-size:13px; cursor:pointer; background:white;">10:00</span>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:#888; margin-bottom:4px;">Afternoon</div>
+              <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                <span style="padding:5px 12px; border:2px solid #0176d3; border-radius:16px; font-size:13px; cursor:pointer; background:#eef4fb; font-weight:600; color:#0176d3;">1:00</span>
+                <span style="padding:5px 12px; border:1px solid #d8dde6; border-radius:16px; font-size:13px; cursor:pointer; background:white;">1:30</span>
+                <span style="padding:5px 12px; border:1px solid #d8dde6; border-radius:16px; font-size:13px; cursor:pointer; background:white;">2:00</span>
+                <span style="padding:5px 12px; border:1px solid #d8dde6; border-radius:16px; font-size:13px; cursor:pointer; background:white;">3:30</span>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:#888; margin-bottom:4px;">Evening</div>
+              <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                <span style="padding:5px 12px; border:1px solid #d8dde6; border-radius:16px; font-size:13px; cursor:pointer; background:white;">5:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Approach C -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)" style="cursor:pointer;">
+    <div class="card-body" style="padding:0;">
+      <h3 style="padding:16px 16px 8px;">C. Calendly-Style (Calendar + Scrollable Slot Column)</h3>
+      <p style="padding:0 16px 12px; color:#666; font-size:14px;">Calendar left, single-column time list right. Clean, familiar pattern from Calendly/ZocDoc.</p>
+      <div style="background:#f8f9fa; border-radius:0 0 8px 8px; padding:20px; font-family:system-ui;">
+
+        <!-- Header -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div>
+            <div style="font-size:18px; font-weight:700;">Environment Hardening</div>
+            <div style="font-size:13px; color:#666;">30 min &middot; America/New_York</div>
+          </div>
+          <button style="background:#0176d3; color:white; border:none; border-radius:6px; padding:6px 14px; font-size:13px; font-weight:600; cursor:pointer;">Next Available &rarr;</button>
+        </div>
+
+        <!-- Split -->
+        <div style="display:flex; gap:16px;">
+          <!-- Calendar side -->
+          <div style="background:white; border-radius:8px; padding:12px; border:1px solid #e5e5e5; flex:0 0 210px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:11px; color:#888; cursor:pointer;">&lsaquo;</span>
+              <span style="font-size:13px; font-weight:600;">April 2026</span>
+              <span style="font-size:11px; color:#888; cursor:pointer;">&rsaquo;</span>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:2px; text-align:center; font-size:11px;">
+              <span style="color:#999; font-size:9px;">SU</span><span style="color:#999; font-size:9px;">MO</span><span style="color:#999; font-size:9px;">TU</span><span style="color:#999; font-size:9px;">WE</span><span style="color:#999; font-size:9px;">TH</span><span style="color:#999; font-size:9px;">FR</span><span style="color:#999; font-size:9px;">SA</span>
+              <span style="color:#ccc;">29</span><span style="color:#ccc;">30</span><span style="color:#ccc;">31</span><span>1</span><span>2</span><span>3</span><span>4</span>
+              <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
+              <span>12</span><span>13</span>
+              <span style="background:#0176d3; color:white; border-radius:50%; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; font-weight:600;">14</span>
+              <span style="position:relative;">15<span style="position:absolute; bottom:-2px; left:50%; transform:translateX(-50%); width:4px; height:4px; background:#2e844a; border-radius:50%;"></span></span>
+              <span style="position:relative;">16<span style="position:absolute; bottom:-2px; left:50%; transform:translateX(-50%); width:4px; height:4px; background:#2e844a; border-radius:50%;"></span></span>
+              <span style="position:relative;">17<span style="position:absolute; bottom:-2px; left:50%; transform:translateX(-50%); width:4px; height:4px; background:#2e844a; border-radius:50%;"></span></span>
+              <span style="position:relative;">18<span style="position:absolute; bottom:-2px; left:50%; transform:translateX(-50%); width:4px; height:4px; background:#2e844a; border-radius:50%;"></span></span>
+              <span>19</span><span>20</span>
+              <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+              <span>28</span><span style="color:#ccc;">29</span><span style="color:#ccc;">30</span><span style="color:#ccc;">1</span><span style="color:#ccc;">2</span><span style="color:#ccc;">3</span><span style="color:#ccc;">4</span>
+            </div>
+          </div>
+
+          <!-- Slot column -->
+          <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
+            <div style="font-size:13px; font-weight:600; color:#444; margin-bottom:2px;">Tue, Apr 14</div>
+            <div style="padding:10px; border:1px solid #d8dde6; border-radius:8px; background:white; text-align:center; cursor:pointer; font-size:14px; font-weight:500;">9:00 AM</div>
+            <div style="padding:10px; border:1px solid #d8dde6; border-radius:8px; background:white; text-align:center; cursor:pointer; font-size:14px; font-weight:500;">9:30 AM</div>
+            <div style="padding:10px; border:1px solid #d8dde6; border-radius:8px; background:white; text-align:center; cursor:pointer; font-size:14px; font-weight:500;">10:00 AM</div>
+            <div style="padding:10px; border:2px solid #0176d3; border-radius:8px; background:#eef4fb; text-align:center; cursor:pointer; font-size:14px; font-weight:600; color:#0176d3;">1:00 PM &nbsp;<span style="font-size:12px; font-weight:400; color:#666;">&rarr; Confirm</span></div>
+            <div style="padding:10px; border:1px solid #d8dde6; border-radius:8px; background:white; text-align:center; cursor:pointer; font-size:14px; font-weight:500;">1:30 PM</div>
+            <div style="padding:10px; border:1px solid #d8dde6; border-radius:8px; background:white; text-align:center; cursor:pointer; font-size:14px; font-weight:500;">2:00 PM</div>
+            <div style="padding:10px; border:1px solid #d8dde6; border-radius:8px; background:white; text-align:center; cursor:pointer; font-size:14px; font-weight:500;">3:30 PM</div>
+            <div style="padding:10px; border:1px solid #d8dde6; border-radius:8px; background:white; text-align:center; cursor:pointer; font-size:14px; font-weight:500;">5:00 PM</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
