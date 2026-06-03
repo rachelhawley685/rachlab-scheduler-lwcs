@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Salesforce CLI scratch state
+.sf/
+.sfdx/
+
+# Editor scratch state
+.vscode/
+.cursor/
+
+# Internal task tracking (not for public repo)
+tasks/
+
+# bmad scratch state (keep .superpowers/brainstorm/ which is referenced from README)
+_bmad/
+
+# Brainstorm server runtime state (keep content/, drop state/)
+.superpowers/brainstorm/*/state/
+
+# Internal-only slide deck
+Shift-Based-Scheduling-Slides.pptx

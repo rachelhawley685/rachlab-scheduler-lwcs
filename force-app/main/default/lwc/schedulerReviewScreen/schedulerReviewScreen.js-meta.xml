@@ -12,17 +12,22 @@
             <property name="workTypeGroupId" label="Work Type Group Id" type="String" />
             <property name="serviceTerritoryId" label="Service Territory Id" type="String" />
             <property name="serviceResourceId" label="Service Resource Id" type="String" />
-            <property name="selectedStartTime" label="Selected Start Time" type="String" />
-            <property name="selectedEndTime" label="Selected End Time" type="String" />
+            <property name="selectedStartTime" label="Selected Start Time (String)" type="String" />
+            <property name="selectedEndTime" label="Selected End Time (String)" type="String" />
+            <property name="schedStartTime" label="Scheduled Start Time" type="DateTime" />
+            <property name="schedEndTime" label="Scheduled End Time" type="DateTime" />
             <property name="selectedTimezone" label="Selected Timezone" type="String" />
             <property name="parentRecordId" label="Parent Record Id" type="String" />
             <property name="appointmentType" label="Appointment Type" type="String" />
             <property name="isAnonymousBooking" label="Is Anonymous Booking" type="Boolean" />
             <property name="schedulingPolicyName" label="Scheduling Policy Name" type="String" />
             <property name="serviceResources" label="Service Resources JSON" type="String" />
-            <property name="workTypeName" label="Work Type Name" type="String" />
-            <property name="resourceName" label="Resource Name" type="String" />
-            <property name="duration" label="Duration Label" type="String" />
+            <property name="additionalInformation" label="Additional Information" type="String" />
+            <property name="comments" label="Comments (from topic page)" type="String" />
+            <!-- Legacy inputs retained for flow back-compat (now ignored; values come from Apex) -->
+            <property name="workTypeName" label="Work Type Name (legacy, ignored)" type="String" />
+            <property name="resourceName" label="Resource Name (legacy, ignored)" type="String" />
+            <property name="duration" label="Duration Label (legacy, ignored)" type="String" />
             <property name="serviceAppointmentFields" label="Service Appointment Fields JSON" type="String" role="outputOnly" />
         </targetConfig>
     </targetConfigs>

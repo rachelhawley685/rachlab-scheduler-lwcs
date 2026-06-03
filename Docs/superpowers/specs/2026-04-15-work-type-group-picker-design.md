@@ -1,7 +1,7 @@
 # Work Type Group Picker — Design Spec
 
 **Date:** 2026-04-15
-**Project:** SFSLabs/Scheduler_LWCs
+**Project:** RachLab/Scheduler_LWCs
 **Org:** scheduler-demo (bh@fy26.sched.demo)
 **Customer context:** Datasite — needs Scheduler flows translated into Turkish, Polish, and Chinese Traditional
 

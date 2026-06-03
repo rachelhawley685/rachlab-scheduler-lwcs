@@ -33,13 +33,26 @@
                 <!-- Service type -->
                 <div class="review-row">
                     <div class="review-row__icon">
-                        <lightning-icon icon-name="action:new_case" size="x-small"></lightning-icon>
+                        <lightning-icon icon-name={workTypeIconName} size="x-small"></lightning-icon>
                     </div>
                     <div class="review-row__text">
                         <div class="review-row__primary">{workTypeName}</div>
                         <div class="review-row__secondary">{duration}</div>
                     </div>
                 </div>
+
+                <!-- Areas of interest summary -->
+                <template lwc:if={showAreasOfInterest}>
+                    <div class="review-row">
+                        <div class="review-row__icon">
+                            <lightning-icon icon-name="utility:check" size="x-small"></lightning-icon>
+                        </div>
+                        <div class="review-row__text">
+                            <div class="review-row__primary">Areas of interest</div>
+                            <div class="review-row__secondary">{areasOfInterestList}</div>
+                        </div>
+                    </div>
+                </template>
 
                 <!-- Resource (conditional) -->
                 <template lwc:if={showResource}>
@@ -62,7 +75,7 @@
                     id="description"
                     class="review-comments__input"
                     placeholder="Add any notes for your appointment..."
-                    value={_description}
+                    value={descriptionValue}
                     onchange={handleDescriptionChange}
                 ></textarea>
                 <div class="review-comments__help">Saved to appointment description</div>
